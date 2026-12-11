@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FAB Juice Bar UK: juices, smoothies, tigernut mylk and parfaits</title>
-<meta name="description" content="Come join us for a fab experience. Pick juices, smoothies, tigernut mylk and parfaits and send your order from your phone.">
+<meta name="description" content="Juices, smoothies, tigernut mylk and parfaits from FAB Juice Bar. Build your order on your phone.">
 <meta name="theme-color" content="#d11e4f">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FAB Juice Bar">
-<meta property="og:title" content="FAB Juice Bar UK: come join us for a fab experience">
-<meta property="og:description" content="Juices, smoothies, tigernut mylk and parfaits. Pick what you like and send your order from your phone.">
+<meta property="og:title" content="FAB Juice Bar UK: juices, smoothies, tigernut mylk and parfaits">
+<meta property="og:description" content="Pick what you like and build your order on your phone. Sending opens when our order line is confirmed.">
 <meta property="og:url" content="https://miraloyd.github.io/fab-juice-uk/">
 <meta property="og:image" content="https://miraloyd.github.io/fab-juice-uk/img/og-fabjuicebar.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/hero-phone.webp" media="(max-width: 719px)" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@600;700&display=swap">
 <style>
 /* FAB Juice Bar UK, r2. Concept A "Clear Glass" with the raspberry hero block (06 D1).
@@ -212,7 +211,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .12) 0, rgba(255, 255, 255, 0) 81px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
 }
-.hero__inner { display: grid; padding-top: var(--s-27); padding-bottom: var(--s-27); }
+/* r3 phone (critic r2 item 4): the raspberry block names the drinks and the menu starts on the first screen;
+   no hero photo and no hero buttons below 720 (the chip bar sits right under the block) */
+.hero__inner { display: grid; padding-top: var(--s-36); padding-bottom: var(--s-36); }
+.hero__actions, .hero__photo { display: none; }
 .hero__eyebrow { display: flex; align-items: center; gap: var(--s-9); font-weight: 600; font-size: var(--t-15); line-height: 21px; color: #fff; }
 .hero__eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--leaf); box-shadow: 0 0 0 2px rgba(255, 255, 255, .9); }
 .hero__title {
@@ -221,14 +223,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   text-wrap: balance;
 }
 .hero__lede { margin-top: var(--s-9); max-width: 36ch; font-size: var(--t-18); line-height: 27px; color: #fff; }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-9) var(--s-27); margin-top: var(--s-18); }
+.hero__actions { flex-wrap: wrap; align-items: center; gap: var(--s-9) var(--s-27); margin-top: var(--s-18); }
 .hero__link {
   display: none; align-items: center; min-height: var(--tap); padding: 0 var(--s-6);
   color: #fff; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; border-radius: var(--r-9);
 }
 .hero__link:hover { text-decoration-thickness: 2px; }
 .hero__link:active { opacity: .85; }
-.hero__photo { position: relative; overflow: hidden; background: #e9e4dc; aspect-ratio: 5 / 2; }
+.hero__photo { position: relative; overflow: hidden; background: #e9e4dc; aspect-ratio: 4 / 1; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
 /* the glass: a specular band, swept once on load */
 .hero__photo::after {
@@ -279,33 +281,39 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .menu-layout { display: block; }
 .menu { min-width: 0; outline: none; }
 /* the one sample-menu banner (critic r1 item 3) */
+/* the chip bar is sticky only inside this wrapper, so it lets go after the menu (critic r2 item 9) */
+.menu-wrap { position: relative; }
 .banner {
-  margin-top: var(--s-18); padding: var(--s-18);
-  border-radius: var(--r-18); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
-  display: grid; gap: var(--s-3);
+  margin-top: var(--s-18); padding: var(--s-9) var(--s-18) var(--s-9) var(--s-18);
+  border-radius: var(--r-9); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  display: grid; gap: 0;
 }
-.banner__label { display: flex; align-items: center; gap: var(--s-9); font: 600 var(--t-18)/27px var(--font-display); color: var(--ink); }
+.banner__label { display: flex; align-items: center; gap: var(--s-9); font: 600 var(--t-15)/21px var(--font-display); color: var(--ink); }
 .banner__label::before { content: ""; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--raspberry); }
-.banner__text { color: var(--muted); font-size: var(--t-15); line-height: 21px; max-width: 72ch; }
+.banner__text { color: var(--text); font-size: var(--t-15); line-height: 21px; max-width: 72ch; }
 .category { padding-top: var(--s-36); scroll-margin-top: calc(var(--header-h) + var(--chips-h)); }
-.category__head { display: grid; gap: var(--s-18); padding-bottom: var(--s-9); }
-.category__photo { aspect-ratio: 2 / 1; border-radius: var(--r-18); background: #e9e4dc; }
+.category:first-of-type { padding-top: var(--s-18); }
+.category__head { display: grid; gap: var(--s-9); padding-bottom: 0; }
+.category__photo { aspect-ratio: 5 / 2; border-radius: var(--r-18); background: #e9e4dc; }
 .category__photo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
 .category__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-6) var(--s-18); }
 .category__title { font: 700 var(--t-27)/36px var(--font-display); letter-spacing: -.01em; color: var(--ink); }
 .category__sub { color: var(--muted); font-size: var(--t-15); line-height: 21px; }
-.group { padding-top: var(--s-18); }
+.group { padding-top: var(--s-9); }
+/* the order line is not open yet: said beside the button (critic r2 item 1) */
+.line-note { display: flex; align-items: center; gap: var(--s-9); margin-top: var(--s-9); font-size: var(--t-15); line-height: 21px; font-weight: 600; color: var(--ink); }
+.line-note__dot { width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--raspberry); flex: none; }
 .group__title {
   display: flex; align-items: center; gap: var(--s-18);
   font: 600 var(--t-18)/27px var(--font-display); color: var(--ink);
 }
 .group__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-/* product: a row on the phone, a shelf tile from 720 */
+/* product (r3): a text row everywhere, led by a small square colour key or her own photo (critic r2 items 2, 6, 8) */
 .grid { display: grid; }
 .product {
   position: relative;
-  display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--s-18);
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-18); row-gap: var(--s-9);
   padding: var(--s-18) 0; border-bottom: 1px solid var(--line);
 }
 .grid .product:last-child { border-bottom: 0; }
@@ -320,18 +328,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .04);
 }
 .tile--fallback img { object-fit: contain; padding: 18%; }
-.product__media { aspect-ratio: 4 / 5; align-self: start; }
-/* phone: the flavour tile shows square, centred on the cup (its clear top holds the name only from 720) */
-.product--tile .product__media { aspect-ratio: 1 / 1; }
-.product--tile .product__media img { object-position: 50% 100%; }
+.product__media { grid-row: 1 / span 2; width: 72px; aspect-ratio: 1 / 1; align-self: start; border-radius: var(--r-9); }
 .product__body { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .product__name { font: 600 var(--t-18)/27px var(--font-display); color: var(--ink); }
 .product__size { color: var(--muted); font-size: var(--t-15); line-height: 21px; font-variant-numeric: tabular-nums; }
-.product__ingr {
-  margin-top: var(--s-6); font-size: var(--t-15); line-height: 21px; color: var(--text);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
-}
-.product__ingr.is-open { display: block; -webkit-line-clamp: unset; }
+/* every ingredient shows, never clamped: allergen-bearing words must be visible (critic r2 item 6, FSA distance selling) */
+.product__ingr { margin-top: var(--s-6); font-size: var(--t-15); line-height: 21px; color: var(--text); }
 .more {
   min-height: var(--tap); margin-bottom: calc(-1 * var(--s-9)); padding: 0 var(--s-6); margin-left: calc(-1 * var(--s-6));
   border: 0; border-radius: var(--r-9); background: transparent; color: var(--ink);
@@ -340,9 +342,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 .more:hover { text-decoration-thickness: 2px; }
 .more:active { background: var(--press-wash); }
-.product__control { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-9) var(--s-18); }
+.product__control { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-9) var(--s-18); }
 .product__control .price { flex: none; }
-.product__control .btn--add, .product__control .stepper { flex: 1 1 180px; }
+.product__control { gap: var(--s-9) var(--s-9); }
+.product__control .btn--add, .product__control .stepper { flex: 1 1 126px; }
+.product__control .stepper { flex-basis: 100%; }
 
 /* stepper */
 .stepper {
@@ -428,7 +432,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   gap: var(--s-6) var(--s-18); align-items: center; padding: var(--s-18) 0; border-bottom: 1px solid var(--line);
 }
 .line:first-child { padding-top: var(--s-6); }
-.line .tile { grid-area: img; width: 54px; height: 68px; align-self: start; }
+.line .tile { grid-area: img; width: 54px; height: 54px; align-self: start; }
 .line__text { grid-area: text; min-width: 0; }
 .line__name { font: 600 var(--t-18)/27px var(--font-display); color: var(--ink); }
 .line__size { color: var(--muted); font-size: var(--t-15); line-height: 21px; }
@@ -521,20 +525,19 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .hero__title { grid-column: 1; font-size: var(--t-54); line-height: 54px; }
   .hero__aside { grid-column: 2; }
   .hero__link { display: inline-flex; }
-  .hero__photo { aspect-ratio: 1440 / 473; }
-  .banner { grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--s-18); padding: var(--s-18) var(--s-27); margin-top: var(--s-27); }
+  .hero__actions { display: flex; }
+  .hero__photo { display: block; }
+  .banner { grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--s-18); padding: var(--s-18) var(--s-27); margin-top: var(--s-27); border-radius: var(--r-18); }
   .category { padding-top: var(--s-54); }
+  .category:first-of-type { padding-top: var(--s-36); }
+  .category__head { gap: var(--s-18); }
   .category__photo { aspect-ratio: 3 / 1; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(234px, 1fr)); gap: var(--s-36) var(--s-27); padding-top: var(--s-18); }
-  .product { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: var(--s-18); padding: 0; border: 0; }
-  .product__media, .product--tile .product__media { border-radius: var(--r-18); aspect-ratio: 4 / 5; }
-  .product--tile .product__media img { object-position: 50% 50%; }
-  .product:hover .product__media img { transform: scale(1.03); }
-  /* on a flavour tile the name is set in type over the tile's clear top */
-  .product--tile .product__name { position: absolute; top: var(--s-18); left: var(--s-18); right: var(--s-18); z-index: 2; font-size: var(--t-21); text-wrap: balance; pointer-events: none; }
-  .product--photo .product__name { font-size: var(--t-21); }
-  .product__control { flex-direction: column; align-items: stretch; gap: var(--s-9); }
-  .product__control .btn--add, .product__control .stepper { flex: none; }
+  /* r3: two columns of named rows, each led by its square key at 90 (one system with the phone) */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-36); }
+  .product { grid-template-columns: 90px minmax(0, 1fr); }
+  .product__media { width: 90px; }
+  .grid .product:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+  .product__control .btn--add, .product__control .stepper { flex: 1 1 162px; max-width: 216px; }
   .how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-36); }
   .about__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-54); align-items: center; }
   .about__media { aspect-ratio: 4 / 5; }
@@ -606,10 +609,10 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      <p class="hero__eyebrow">FAB Juice Bar</p>
-      <h1 class="hero__title" id="hero-title">Come join us for a fab experience.</h1>
+      <p class="hero__eyebrow">FAB Juice Bar UK</p>
+      <h1 class="hero__title" id="hero-title">Juices, smoothies, tigernut mylk and parfaits.</h1>
       <div class="hero__aside">
-        <p class="hero__lede">Juices, smoothies, tigernut mylk and parfaits. Pick what you like and send your order from your phone.</p>
+        <p class="hero__lede">Build your order here. Sending opens when our order line is confirmed.</p>
         <div class="hero__actions">
           <a class="btn btn--light" href="#menu">See the menu</a>
           <a class="hero__link" href="#how">How ordering works</a>
@@ -617,14 +620,13 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
       </div>
     </div>
     <picture class="hero__photo">
-      <source media="(min-width: 720px)" type="image/webp" srcset="img/hero-desk-1440.webp 1440w, img/hero-desk-2400.webp 2400w" sizes="100vw" width="1440" height="473">
-      <source media="(min-width: 720px)" srcset="img/hero-desk-1440.jpg 1440w, img/hero-desk-2400.jpg 2400w" sizes="100vw" width="1440" height="473">
-      <source type="image/webp" srcset="img/hero-phone.webp 1080w" sizes="100vw" width="1080" height="432">
-      <img src="img/hero-phone.jpg" width="1080" height="432" alt="A row of FAB cold press juices, orange, green, red and yellow, in the sun against white boards" fetchpriority="high">
+      <source media="(min-width: 720px)" type="image/webp" srcset="img/hero-desk-1440.webp 1440w, img/hero-desk-2400.webp 2400w" sizes="100vw" width="1440" height="360">
+      <img src="img/hero-desk-1440.jpg" srcset="img/hero-desk-1440.jpg 1440w, img/hero-desk-2400.jpg 2400w" sizes="100vw" width="1440" height="360" alt="Six FAB cold press juices, orange, green, red and yellow, in the sun against white boards" loading="lazy" fetchpriority="high">
     </picture>
     <div class="hero__rule" aria-hidden="true"></div>
   </section>
 
+  <div class="menu-wrap">
   <nav class="chips" aria-label="Menu categories">
     <div class="container chips__track" id="chips">
 <button type="button" class="chip" data-target="smoothies" aria-current="true">Smoothies<span class="chip__count"><span class="vh">, </span>18<span class="vh"> items</span></span></button>
@@ -638,20 +640,19 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     <section class="menu" id="menu" aria-label="Menu" tabindex="-1">
       <div class="banner">
         <p class="banner__label">Sample menu</p>
-        <p class="banner__text">Our UK menu is on its way. This sample shows the range we make, and prices are confirmed with your order.</p>
+        <p class="banner__text">Our UK menu is on its way. Allergen information is available for every item. Please ask before you order.</p>
       </div>
 <section class="category" id="smoothies" aria-labelledby="smoothies-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-smoothies-desk-900.webp 900w, img/group-smoothies-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-smoothies-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-smoothies-phone.jpg" width="1080" height="540" alt="Two creamy drinks in clear FAB cups on burlap" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="smoothies-title">Smoothies</h2><p class="category__sub">18 smoothies, 500 ml each.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-smoothies-desk-900.webp 900w, img/group-smoothies-desk-1680.webp 1680w, img/group-smoothies-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-smoothies-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-smoothies-phone.jpg" width="1080" height="540" alt="Two creamy drinks in clear FAB cups on burlap" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="smoothies-title">Smoothies</h2><p class="category__sub">18 smoothies, 500 ml each.</p></div></header>
 <div class="group">
 <h3 class="group__title"><span>Signature</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Mixed Berry Blush" data-size="500 ml" data-thumb="img/tile-mixed-berry-blush.svg">
-  <div class="tile product__media"><img src="img/tile-mixed-berry-blush.svg" width="400" height="500" alt="" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Mixed Berry Blush" data-size="500 ml" data-thumb="img/sw-mixed-berry-blush.png">
+  <div class="tile product__media"><img src="img/sw-mixed-berry-blush.png" width="216" height="216" alt="" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mixed Berry Blush</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-mixed-berry-blush">Strawberry, Mulberries (Berry may vary), Banana, Pineapple, Orange / Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-mixed-berry-blush" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -663,13 +664,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Black Forest" data-size="500 ml" data-thumb="img/tile-black-forest.svg">
-  <div class="tile product__media"><img src="img/tile-black-forest.svg" width="400" height="500" alt="" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Black Forest" data-size="500 ml" data-thumb="img/sw-black-forest.png">
+  <div class="tile product__media"><img src="img/sw-black-forest.png" width="216" height="216" alt="" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Black Forest</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-black-forest">Blackberry (Berry may vary), Pineapple, Banana, Orange / Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-black-forest" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -681,13 +681,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Granola Crunch" data-size="500 ml" data-thumb="img/tile-granola-crunch.svg">
-  <div class="tile product__media"><img src="img/tile-granola-crunch.svg" width="400" height="500" alt="" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Granola Crunch" data-size="500 ml" data-thumb="img/sw-granola-crunch.png">
+  <div class="tile product__media"><img src="img/sw-granola-crunch.png" width="216" height="216" alt="" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Granola Crunch</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-granola-crunch">Granola, Banana, Coconut Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-granola-crunch" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -703,13 +702,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <div class="group">
 <h3 class="group__title"><span>Exotic</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Strawberry Sunrise" data-size="500 ml" data-thumb="img/tile-strawberry-sunrise.svg">
-  <div class="tile product__media"><img src="img/tile-strawberry-sunrise.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Strawberry Sunrise" data-size="500 ml" data-thumb="img/sw-strawberry-sunrise.png">
+  <div class="tile product__media"><img src="img/sw-strawberry-sunrise.png" width="216" height="216" alt="" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Strawberry Sunrise</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-strawberry-sunrise">Strawberry, Banana, Pineapple, Orange / Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-strawberry-sunrise" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -721,13 +719,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Plum-Berry" data-size="500 ml" data-thumb="img/tile-plum-berry.svg">
-  <div class="tile product__media"><img src="img/tile-plum-berry.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Plum-Berry" data-size="500 ml" data-thumb="img/sw-plum-berry.png">
+  <div class="tile product__media"><img src="img/sw-plum-berry.png" width="216" height="216" alt="" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Plum-Berry</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-plum-berry">Plum, Pineapple, Goji Berry, Banana, Orange / Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-plum-berry" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -739,13 +736,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pink Beauty" data-size="500 ml" data-thumb="img/tile-pink-beauty.svg">
-  <div class="tile product__media"><img src="img/tile-pink-beauty.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pink Beauty" data-size="500 ml" data-thumb="img/sw-pink-beauty.png">
+  <div class="tile product__media"><img src="img/sw-pink-beauty.png" width="216" height="216" alt="" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pink Beauty</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pink-beauty">Beet, Plum, Pineapple Banana, Orange / Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pink-beauty" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -757,13 +753,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Fig Tree" data-size="500 ml" data-thumb="img/tile-fig-tree.svg">
-  <div class="tile product__media"><img src="img/tile-fig-tree.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Fig Tree" data-size="500 ml" data-thumb="img/sw-fig-tree.png">
+  <div class="tile product__media"><img src="img/sw-fig-tree.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Fig Tree</h4>
     <p class="product__size">500 ml</p>
-    <p class="product__ingr" id="ing-fig-tree">Fig, Banana, Orange, Pineapple, / Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-fig-tree" hidden>More</button>
+    <p class="product__ingr" id="ing-fig-tree">Fig, Banana, Orange, Pineapple / Low Fat Yogurt with Probiotics</p>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -779,13 +774,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <div class="group">
 <h3 class="group__title"><span>Classic</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Pineapple Paradise" data-size="500 ml" data-thumb="img/tile-pineapple-paradise.svg">
-  <div class="tile product__media"><img src="img/tile-pineapple-paradise.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pineapple Paradise" data-size="500 ml" data-thumb="img/sw-pineapple-paradise.png">
+  <div class="tile product__media"><img src="img/sw-pineapple-paradise.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pineapple Paradise</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pineapple-paradise">Pineapple, Banana, Orange</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pineapple-paradise" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -797,13 +791,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Mango Mania" data-size="500 ml" data-thumb="img/tile-mango-mania.svg">
-  <div class="tile product__media"><img src="img/tile-mango-mania.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Mango Mania" data-size="500 ml" data-thumb="img/sw-mango-mania.png">
+  <div class="tile product__media"><img src="img/sw-mango-mania.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mango Mania</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-mango-mania">Mango, Pineapple, Orange</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-mango-mania" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -815,13 +808,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tropical Sunshine" data-size="500 ml" data-thumb="img/tile-tropical-sunshine.svg">
-  <div class="tile product__media"><img src="img/tile-tropical-sunshine.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tropical Sunshine" data-size="500 ml" data-thumb="img/sw-tropical-sunshine.png">
+  <div class="tile product__media"><img src="img/sw-tropical-sunshine.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tropical Sunshine</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tropical-sunshine">Banana, Pineapple, Mango, Orange, Coconut milk</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tropical-sunshine" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -833,13 +825,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Mango Lassi" data-size="500 ml" data-thumb="img/tile-mango-lassi.svg">
-  <div class="tile product__media"><img src="img/tile-mango-lassi.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Mango Lassi" data-size="500 ml" data-thumb="img/sw-mango-lassi.png">
+  <div class="tile product__media"><img src="img/sw-mango-lassi.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mango Lassi</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-mango-lassi">Mango, Banana, Orange</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-mango-lassi" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -851,13 +842,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Watermelon Hydra" data-size="500 ml" data-thumb="img/tile-watermelon-hydra.svg">
-  <div class="tile product__media"><img src="img/tile-watermelon-hydra.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Watermelon Hydra" data-size="500 ml" data-thumb="img/sw-watermelon-hydra.png">
+  <div class="tile product__media"><img src="img/sw-watermelon-hydra.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Watermelon Hydra</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-watermelon-hydra">Watermelon, Banana, Pineapple</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-watermelon-hydra" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -873,13 +863,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <div class="group">
 <h3 class="group__title"><span>Creamy</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Banana Buzz" data-size="500 ml" data-thumb="img/tile-banana-buzz.svg">
-  <div class="tile product__media"><img src="img/tile-banana-buzz.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Banana Buzz" data-size="500 ml" data-thumb="img/sw-banana-buzz.png">
+  <div class="tile product__media"><img src="img/sw-banana-buzz.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Banana Buzz</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-banana-buzz">Banana, Coconut milk Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-banana-buzz" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -891,13 +880,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Banana Latte" data-size="500 ml" data-thumb="img/tile-banana-latte.svg">
-  <div class="tile product__media"><img src="img/tile-banana-latte.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Banana Latte" data-size="500 ml" data-thumb="img/sw-banana-latte.png">
+  <div class="tile product__media"><img src="img/sw-banana-latte.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Banana Latte</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-banana-latte">Banana, Non-Dairy Milk, Low Fat Yogurt with Probiotics, Coffee</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-banana-latte" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -909,13 +897,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Chocolate Nice Cream" data-size="500 ml" data-thumb="img/tile-chocolate-nice-cream.svg">
-  <div class="tile product__media"><img src="img/tile-chocolate-nice-cream.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Chocolate Nice Cream" data-size="500 ml" data-thumb="img/sw-chocolate-nice-cream.png">
+  <div class="tile product__media"><img src="img/sw-chocolate-nice-cream.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Chocolate Nice Cream</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-chocolate-nice-cream">Banana, Raw Cacao, Coconut milk, Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-chocolate-nice-cream" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -927,13 +914,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="PB Mood" data-size="500 ml" data-thumb="img/tile-pb-mood.svg">
-  <div class="tile product__media"><img src="img/tile-pb-mood.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="PB Mood" data-size="500 ml" data-thumb="img/sw-pb-mood.png">
+  <div class="tile product__media"><img src="img/sw-pb-mood.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">PB Mood</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pb-mood">Peanut Butter, Banana, Coconut milk, Low Fat Yogurt with Probiotics</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pb-mood" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -949,13 +935,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <div class="group">
 <h3 class="group__title"><span>Green</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Green Light" data-size="500 ml" data-thumb="img/tile-green-light.svg">
-  <div class="tile product__media"><img src="img/tile-green-light.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Green Light" data-size="500 ml" data-thumb="img/sw-green-light.png">
+  <div class="tile product__media"><img src="img/sw-green-light.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Green Light</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-green-light">Matcha Green Tea, Avocado/Banana, Pineapple, Coconut milk</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-green-light" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -967,13 +952,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Go Green" data-size="500 ml" data-thumb="img/tile-go-green.svg">
-  <div class="tile product__media"><img src="img/tile-go-green.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Go Green" data-size="500 ml" data-thumb="img/sw-go-green.png">
+  <div class="tile product__media"><img src="img/sw-go-green.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Go Green</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-go-green">kale, spinach, banana, pineapple, coconut milk</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-go-green" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -988,17 +972,16 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </div></div>
 </section>
 <section class="category" id="cold-press" aria-labelledby="cold-press-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-cold-press-desk-900.webp 900w, img/group-cold-press-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-cold-press-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-cold-press-phone.jpg" width="1080" height="540" alt="FAB cold press juices in green, red and yellow, lined up in the sun" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="cold-press-title">Cold Press Juices</h2><p class="category__sub">17 cold press juices, 500 ml each.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-cold-press-desk-900.webp 900w, img/group-cold-press-desk-1340.webp 1340w, img/group-cold-press-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-cold-press-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-cold-press-phone.jpg" width="1080" height="540" alt="FAB cold press juices in green, red and yellow, lined up in the sun" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="cold-press-title">Cold Press Juices</h2><p class="category__sub">17 cold press juices, 500 ml each.</p></div></header>
 <div class="group">
 <h3 class="group__title"><span>Blends</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Beet Revolution" data-size="500 ml" data-thumb="img/tile-beet-revolution.svg">
-  <div class="tile product__media"><img src="img/tile-beet-revolution.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Beet Revolution" data-size="500 ml" data-thumb="img/sw-beet-revolution.png">
+  <div class="tile product__media"><img src="img/sw-beet-revolution.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Beet Revolution</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-beet-revolution">Beet, Carrot, Celery, Apple, Orange</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-beet-revolution" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1010,13 +993,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Revive" data-size="500 ml" data-thumb="img/tile-revive.svg">
-  <div class="tile product__media"><img src="img/tile-revive.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Revive" data-size="500 ml" data-thumb="img/sw-revive.png">
+  <div class="tile product__media"><img src="img/sw-revive.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Revive</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-revive">Carrot, Apple, Orange, Pineapple, Lime, Ginger</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-revive" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1028,13 +1010,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Restore" data-size="500 ml" data-thumb="img/tile-restore.svg">
-  <div class="tile product__media"><img src="img/tile-restore.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Restore" data-size="500 ml" data-thumb="img/sw-restore.png">
+  <div class="tile product__media"><img src="img/sw-restore.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Restore</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-restore">Carrot, Orange, Apple, Pineapple</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-restore" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1046,13 +1027,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Watermelon Crush" data-size="500 ml" data-thumb="img/tile-watermelon-crush.svg">
-  <div class="tile product__media"><img src="img/tile-watermelon-crush.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Watermelon Crush" data-size="500 ml" data-thumb="img/sw-watermelon-crush.png">
+  <div class="tile product__media"><img src="img/sw-watermelon-crush.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Watermelon Crush</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-watermelon-crush">Watermelon, Pineapple, Apple</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-watermelon-crush" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1064,13 +1044,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pineapple Passion" data-size="500 ml" data-thumb="img/tile-pineapple-passion.svg">
-  <div class="tile product__media"><img src="img/tile-pineapple-passion.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pineapple Passion" data-size="500 ml" data-thumb="img/sw-pineapple-passion.png">
+  <div class="tile product__media"><img src="img/sw-pineapple-passion.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pineapple Passion</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pineapple-passion">Pineapple, Apple, Orange</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pineapple-passion" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1086,13 +1065,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <div class="group">
 <h3 class="group__title"><span>Pure</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Pure Orange Juice" data-size="500 ml" data-thumb="img/tile-pure-orange-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-orange-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Orange Juice" data-size="500 ml" data-thumb="img/sw-pure-orange-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-orange-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Orange Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-orange-juice">Just Oranges</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-orange-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1104,13 +1082,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pure Pineapple Juice" data-size="500 ml" data-thumb="img/tile-pure-pineapple-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-pineapple-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Pineapple Juice" data-size="500 ml" data-thumb="img/sw-pure-pineapple-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-pineapple-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Pineapple Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-pineapple-juice">Just Pineapples</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-pineapple-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1122,13 +1099,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pure Apple Juice" data-size="500 ml" data-thumb="img/tile-pure-apple-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-apple-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Apple Juice" data-size="500 ml" data-thumb="img/sw-pure-apple-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-apple-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Apple Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-apple-juice">Apples</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-apple-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1140,13 +1116,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pure Carrot Juice" data-size="500 ml" data-thumb="img/tile-pure-carrot-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-carrot-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Carrot Juice" data-size="500 ml" data-thumb="img/sw-pure-carrot-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-carrot-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Carrot Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-carrot-juice">Carrots</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-carrot-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1158,13 +1133,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pure Cucumber Juice" data-size="500 ml" data-thumb="img/tile-pure-cucumber-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-cucumber-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Cucumber Juice" data-size="500 ml" data-thumb="img/sw-pure-cucumber-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-cucumber-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Cucumber Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-cucumber-juice">Cucumbers</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-cucumber-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1176,13 +1150,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pure Watermelon Juice" data-size="500 ml" data-thumb="img/tile-pure-watermelon-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-watermelon-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Watermelon Juice" data-size="500 ml" data-thumb="img/sw-pure-watermelon-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-watermelon-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Watermelon Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-watermelon-juice">Just Watermelon Juice</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-watermelon-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1194,13 +1167,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Pure Sugarcane Juice" data-size="500 ml" data-thumb="img/tile-pure-sugarcane-juice.svg">
-  <div class="tile product__media"><img src="img/tile-pure-sugarcane-juice.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Sugarcane Juice" data-size="500 ml" data-thumb="img/sw-pure-sugarcane-juice.png">
+  <div class="tile product__media"><img src="img/sw-pure-sugarcane-juice.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Sugarcane Juice</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-sugarcane-juice">Sugarcane</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-sugarcane-juice" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1216,13 +1188,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <div class="group">
 <h3 class="group__title"><span>Lemonades</span></h3>
 <div class="grid">
-<article class="product product--tile" data-product data-name="Nature’s Limeade" data-size="500 ml" data-thumb="img/tile-natures-limeade.svg">
-  <div class="tile product__media"><img src="img/tile-natures-limeade.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Nature’s Limeade" data-size="500 ml" data-thumb="img/sw-natures-limeade.png">
+  <div class="tile product__media"><img src="img/sw-natures-limeade.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nature’s Limeade</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-natures-limeade">Pure sugarcane Juice, lime</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-natures-limeade" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1234,13 +1205,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Nature’s Lemonade" data-size="500 ml" data-thumb="img/tile-natures-lemonade.svg">
-  <div class="tile product__media"><img src="img/tile-natures-lemonade.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Nature’s Lemonade" data-size="500 ml" data-thumb="img/sw-natures-lemonade.png">
+  <div class="tile product__media"><img src="img/sw-natures-lemonade.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nature’s Lemonade</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-natures-lemonade">Pure sugarcane Juice, lemon</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-natures-lemonade" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1252,13 +1222,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Nature’s Gingerade" data-size="500 ml" data-thumb="img/tile-natures-gingerade.svg">
-  <div class="tile product__media"><img src="img/tile-natures-gingerade.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Nature’s Gingerade" data-size="500 ml" data-thumb="img/sw-natures-gingerade.png">
+  <div class="tile product__media"><img src="img/sw-natures-gingerade.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nature’s Gingerade</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-natures-gingerade">Pure sugarcane Juice, lime, ginger</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-natures-gingerade" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1270,13 +1239,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Watermelon Lemonade" data-size="500 ml" data-thumb="img/tile-watermelon-lemonade.svg">
-  <div class="tile product__media"><img src="img/tile-watermelon-lemonade.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Watermelon Lemonade" data-size="500 ml" data-thumb="img/sw-watermelon-lemonade.png">
+  <div class="tile product__media"><img src="img/sw-watermelon-lemonade.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Watermelon Lemonade</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-watermelon-lemonade">Watermelon, Apple, Lemon</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-watermelon-lemonade" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1288,13 +1256,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Beet Lemonade" data-size="500 ml" data-thumb="img/tile-beet-lemonade.svg">
-  <div class="tile product__media"><img src="img/tile-beet-lemonade.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Beet Lemonade" data-size="500 ml" data-thumb="img/sw-beet-lemonade.png">
+  <div class="tile product__media"><img src="img/sw-beet-lemonade.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Beet Lemonade</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-beet-lemonade">Beet, Apple, Cucumber, Lemon</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-beet-lemonade" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1312,13 +1279,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-tigernut-desk-900.webp 900w, img/group-tigernut-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-tigernut-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-tigernut-phone.jpg" width="1080" height="540" alt="Tigernuts and dates heaped on a wooden board" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="tigernut-title">Tigernut Mylk</h2><p class="category__sub">9 grab and go milk alternatives, 500 ml each.</p></div></header>
 <div class="group">
 <div class="grid">
-<article class="product product--tile" data-product data-name="Pure Tigernut Mylk (Unsweetened)" data-size="500 ml" data-thumb="img/tile-pure-tigernut-mylk-unsweetened.svg">
-  <div class="tile product__media"><img src="img/tile-pure-tigernut-mylk-unsweetened.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Pure Tigernut Mylk (Unsweetened)" data-size="500 ml" data-thumb="img/sw-pure-tigernut-mylk-unsweetened.png">
+  <div class="tile product__media"><img src="img/sw-pure-tigernut-mylk-unsweetened.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Tigernut Mylk (Unsweetened)</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-pure-tigernut-mylk-unsweetened">Tigernuts, Purified Water</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-pure-tigernut-mylk-unsweetened" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1330,13 +1296,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk (Sweetened)" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-sweetened.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-sweetened.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk (Sweetened)" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-sweetened.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-sweetened.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk (Sweetened)</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-sweetened">Tigernuts, Purified Water, Dates</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-sweetened" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1348,13 +1313,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk (Sweet N Spicy)" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-sweet-n-spicy.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-sweet-n-spicy.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk (Sweet N Spicy)" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-sweet-n-spicy.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-sweet-n-spicy.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk (Sweet N Spicy)</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-sweet-n-spicy">Tigernuts, Purified Water, Dates, Ginger</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-sweet-n-spicy" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1366,13 +1330,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk N Banana" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-n-banana.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-n-banana.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk N Banana" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-n-banana.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-n-banana.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Banana</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-n-banana">Tigernuts, Purified Water, Dates, Banana</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-n-banana" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1384,13 +1347,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk N Strawberry" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-n-strawberry.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-n-strawberry.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk N Strawberry" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-n-strawberry.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-n-strawberry.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Strawberry</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-n-strawberry">Tigernuts, Purified Water, Dates, Strawberry</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-n-strawberry" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1402,13 +1364,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk N Coffee" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-n-coffee.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-n-coffee.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk N Coffee" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-n-coffee.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-n-coffee.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Coffee</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-n-coffee">Tigernuts, Purified Water, Dates, Coffee</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-n-coffee" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1420,13 +1381,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk N Matcha Green Tea" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-n-matcha-green-tea.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-n-matcha-green-tea.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk N Matcha Green Tea" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-n-matcha-green-tea.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-n-matcha-green-tea.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Matcha Green Tea</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-n-matcha-green-tea">Tigernuts, Purified Water, Dates, Matcha Green Tea</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-n-matcha-green-tea" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1438,13 +1398,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk N Cocoa" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-n-cocoa.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-n-cocoa.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk N Cocoa" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-n-cocoa.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-n-cocoa.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Cocoa</h4>
     <p class="product__size">500 ml</p>
-    <p class="product__ingr" id="ing-tigernut-mylk-n-cocoa">Tigernut, Dates, Purified Water, Cocoa</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-n-cocoa" hidden>More</button>
+    <p class="product__ingr" id="ing-tigernut-mylk-n-cocoa">Tigernuts, Dates, Purified Water, Cocoa</p>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1456,13 +1415,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Tigernut Mylk N Moringa" data-size="500 ml" data-thumb="img/tile-tigernut-mylk-n-moringa.svg">
-  <div class="tile product__media"><img src="img/tile-tigernut-mylk-n-moringa.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Tigernut Mylk N Moringa" data-size="500 ml" data-thumb="img/sw-tigernut-mylk-n-moringa.png">
+  <div class="tile product__media"><img src="img/sw-tigernut-mylk-n-moringa.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Moringa</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-tigernut-mylk-n-moringa">Tigernuts, Dates, Moringa, Purified Water</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-tigernut-mylk-n-moringa" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1477,16 +1435,15 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </div></div>
 </section>
 <section class="category" id="parfaits" aria-labelledby="parfaits-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-parfaits-desk-900.webp 900w, img/group-parfaits-desk-1600.webp 1600w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-parfaits-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-parfaits-phone.jpg" width="1080" height="540" alt="A FAB parfait layered with yogurt, granola and strawberries, with grapes behind" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="parfaits-title">Parfaits</h2><p class="category__sub">4 parfaits, layered in a cup.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-parfaits-desk-900.webp 900w, img/group-parfaits-desk-1600.webp 1600w, img/group-parfaits-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-parfaits-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-parfaits-phone.jpg" width="1080" height="540" alt="A FAB parfait layered with yogurt, granola and strawberries, with grapes behind" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="parfaits-title">Parfaits</h2><p class="category__sub">4 parfaits, layered in a cup.</p></div></header>
 <div class="group">
 <div class="grid">
-<article class="product product--tile" data-product data-name="Granola Parfait" data-size="500 ml" data-thumb="img/tile-granola-parfait.svg">
-  <div class="tile product__media"><img src="img/tile-granola-parfait.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Granola Parfait" data-size="500 ml" data-thumb="img/sw-granola-parfait.png">
+  <div class="tile product__media"><img src="img/sw-granola-parfait.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Granola Parfait</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-granola-parfait">Banana, Greek yogurt, Apple, Granola</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-granola-parfait" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1498,13 +1455,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--photo" data-product data-name="Mixed Berry Parfait" data-size="500 ml" data-thumb="img/photo-mixed-berry-parfait-400.webp">
-  <div class="tile product__media"><img src="img/photo-mixed-berry-parfait-400.webp" srcset="img/photo-mixed-berry-parfait-400.webp 400w, img/photo-mixed-berry-parfait.webp 800w" sizes="(min-width: 720px) 264px, 108px" width="400" height="500" alt="Mixed Berry Parfait, the top of the cup: strawberries, grapes and granola" loading="lazy" decoding="async"></div>
+<article class="product product--photo" data-product data-name="Mixed Berry Parfait" data-size="500 ml" data-thumb="img/photo-mixed-berry-parfait.webp">
+  <div class="tile product__media"><img src="img/photo-mixed-berry-parfait.webp" width="216" height="216" alt="Mixed Berry Parfait, the top of the cup: strawberries, grapes and granola" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mixed Berry Parfait</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-mixed-berry-parfait">Granola, Strawberry, Grape, Banana, Apple, Greek Yogurt</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-mixed-berry-parfait" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1516,13 +1472,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Nutty Granola Parfait" data-size="500 ml" data-thumb="img/tile-nutty-granola-parfait.svg">
-  <div class="tile product__media"><img src="img/tile-nutty-granola-parfait.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Nutty Granola Parfait" data-size="500 ml" data-thumb="img/sw-nutty-granola-parfait.png">
+  <div class="tile product__media"><img src="img/sw-nutty-granola-parfait.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nutty Granola Parfait</h4>
     <p class="product__size">500 ml</p>
     <p class="product__ingr" id="ing-nutty-granola-parfait">Banana, Apples, Granola, Greek Yogurt, Almond, Soya Beans, Walnuts, Cashew Peanuts, Brazil Nuts, Sunflower Seed, Pumpkin Seeds, Raisins, Strawberry, Grapes</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-nutty-granola-parfait" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1534,13 +1489,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--tile" data-product data-name="Parfait Mini" data-size="350 ml" data-thumb="img/tile-parfait-mini.svg">
-  <div class="tile product__media"><img src="img/tile-parfait-mini.svg" width="400" height="500" alt="" loading="lazy" decoding="async"></div>
+<article class="product product--swatch" data-product data-name="Parfait Mini" data-size="350 ml" data-thumb="img/sw-parfait-mini.png">
+  <div class="tile product__media"><img src="img/sw-parfait-mini.png" width="216" height="216" alt="" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Parfait Mini</h4>
     <p class="product__size">350 ml</p>
     <p class="product__ingr" id="ing-parfait-mini">Banana, Greek Yogurt</p>
-    <button type="button" class="more" aria-expanded="false" aria-controls="ing-parfait-mini" hidden>More</button>
   </div>
   <div class="product__control">
     <p class="price">Price to confirm</p>
@@ -1596,12 +1550,13 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
             <p class="field__hint" id="f-phone-hint">7 to 15 digits. Spaces are fine.</p>
             <p class="field__error" id="f-phone-err" hidden></p>
           </div>
-          <fieldset class="field" data-field="method" aria-describedby="f-method-err">
+          <fieldset class="field" data-field="method" aria-describedby="f-method-hint f-method-err">
             <legend>Collection or delivery</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="method" value="Collection"><span class="choice__face"><span class="choice__dot" aria-hidden="true"></span>Collection</span></label>
               <label class="choice"><input type="radio" name="method" value="Delivery"><span class="choice__face"><span class="choice__dot" aria-hidden="true"></span>Delivery</span></label>
             </div>
+            <p class="field__hint" id="f-method-hint">Collection point and delivery area to confirm.</p>
             <p class="field__error" id="f-method-err" hidden></p>
           </fieldset>
           <div class="field" data-field="address" id="address-field" hidden>
@@ -1617,8 +1572,9 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
           </div>
           <div class="form__actions">
             <button type="button" class="btn btn--quiet" data-go="review">Back</button>
-            <button type="submit" class="btn btn--primary">Send order</button>
+            <button type="submit" class="btn btn--primary" id="submit-order" aria-describedby="line-note">Write out my order</button>
           </div>
+          <p class="line-note" id="line-note"><span class="line-note__dot" aria-hidden="true"></span>Order line to confirm</p>
           <p class="muted form__after" id="send-hint"></p>
         </form>
 
@@ -1642,14 +1598,15 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
       </div>
     </aside>
   </div>
+  </div>
 
   <section class="how" id="how" aria-labelledby="how-title">
     <div class="container">
-      <h2 class="section-title" id="how-title">Pick. Send. We confirm.</h2>
+      <h2 class="section-title" id="how-title">Pick. Build. We confirm when the line opens.</h2>
       <ol class="how__steps">
         <li class="how__step"><span class="how__num" aria-hidden="true">1</span><h3>Pick</h3><p>Add drinks from the menu and set how many you want.</p></li>
-        <li class="how__step"><span class="how__num" aria-hidden="true">2</span><h3>Send</h3><p>Add your name and phone number, choose collection or delivery, then send your order.</p></li>
-        <li class="how__step"><span class="how__num" aria-hidden="true">3</span><h3>We confirm</h3><p>We come back to you to confirm the price and the time for collection or delivery.</p></li>
+        <li class="how__step"><span class="how__num" aria-hidden="true">2</span><h3>Build</h3><p>Add your name and phone number and choose collection or delivery. Build your order; sending opens when our order line is confirmed.</p></li>
+        <li class="how__step"><span class="how__num" aria-hidden="true">3</span><h3>We confirm</h3><p>Once the order line opens, we confirm the price and the time for collection or delivery with you.</p></li>
       </ol>
     </div>
   </section>
@@ -1657,13 +1614,13 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="container about__inner">
       <picture class="about__media tile">
-        <source media="(min-width: 720px)" type="image/webp" srcset="img/about-desk-600.webp 600w, img/about-desk-1200.webp 1200w" sizes="(min-width: 1080px) 520px, 40vw" width="600" height="750">
-        <source type="image/webp" srcset="img/about-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="844">
-        <img src="img/about-phone.jpg" width="1080" height="844" alt="Two FAB parfaits with banana, apple, grapes and granola on burlap, with a wooden spoon" loading="lazy" decoding="async">
+        <source media="(min-width: 720px)" type="image/webp" srcset="img/about-desk-600.webp 600w, img/about-desk-1200.webp 1200w" sizes="(min-width: 1080px) 520px, 40vw" width="600" height="525">
+        <source type="image/webp" srcset="img/about-phone.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="837">
+        <img src="img/about-phone.jpg" width="1080" height="837" alt="Two creamy drinks in clear FAB cups on burlap, with a wooden spoon" loading="lazy" decoding="async">
       </picture>
       <div class="about__copy">
         <h2 class="section-title" id="about-title">Here at fab, we treat you as family.</h2>
-        <p>FAB Juice Bar is a brand of cold pressed juice bars, started by people who love a fun, active life. Our UK menu is on its way, and this sample shows the range we make.</p>
+        <p>FAB Juice Bar is a brand of cold pressed juice bars, started by people who love a fun, active life.</p>
         <p class="about__promise">Friendly service, and a reason to smile.</p>
         <p><a class="text-link" href="https://www.instagram.com/fabjuicebar/" target="_blank" rel="noopener">See FAB Juice Bar on Instagram<span class="vh"> (opens in a new tab)</span></a></p>
       </div>
@@ -1675,7 +1632,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   <div class="container footer__grid">
     <div class="footer__brand">
       <img class="logo logo--footer" src="img/logo-fabjuicebar-540.png" srcset="img/logo-fabjuicebar-360.png 360w, img/logo-fabjuicebar-540.png 540w" sizes="180px" width="540" height="228" alt="FAB Juice Bar" loading="lazy" decoding="async">
-      <p class="muted">Juices, smoothies, tigernut mylk and parfaits, ordered from your phone.</p>
+      <p class="muted">Juices, smoothies, tigernut mylk and parfaits.</p>
     </div>
     <nav aria-labelledby="footer-nav-title">
       <h2 class="footer__title" id="footer-nav-title">On this page</h2>
@@ -1688,7 +1645,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </nav>
     <div>
       <h2 class="footer__title">Ordering</h2>
-      <p>Pick your drinks and send your order from this page. We confirm the price, and the time for collection or delivery, with you.</p>
+      <p>Build your order on this page. Sending opens when our order line is confirmed; then we confirm the price, and the time for collection or delivery, with you.</p>
     </div>
   </div>
 </footer>
@@ -1822,7 +1779,7 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     store.forEach(function (q, name) {
       var p = products.get(name);
       html += '<li class="line" data-name="' + esc(name) + '">' +
-        '<span class="tile"><img src="' + esc(p.thumb) + '" width="400" height="500" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="tile"><img src="' + esc(p.thumb) + '" width="216" height="216" alt="" loading="lazy" decoding="async"></span>' +
         '<div class="line__text"><p class="line__name">' + esc(name) + '</p><p class="line__size">' + esc(p.size) + '</p></div>' +
         stepperHTML(name, q, true) +
         '<button type="button" class="line__remove" data-role="remove" data-remove>Remove<span class="vh"> ' + esc(name) + '</span></button></li>';
@@ -1986,6 +1943,7 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   function measure() {
     $$('.product__ingr').forEach(function (p) {
       var btn = p.parentElement.querySelector('.more');
+      if (!btn) return; // r3: ingredients are never clamped (critic r2 item 6), so there is no More button
       if (p.classList.contains('is-open')) { btn.hidden = false; return; }
       btn.hidden = !(p.scrollHeight > p.clientHeight + 2);
     });
@@ -2079,9 +2037,12 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   });
   var notes = $('#f-notes');
   notes.addEventListener('input', function () { $('#f-notes-count').textContent = notes.value.length + ' of 240'; });
+  // r3 (critic r2 item 1, P0): nothing promises sending while ORDER_LINE is empty
+  $('#submit-order').textContent = ORDER_LINE ? 'Send order' : 'Write out my order';
+  $('#line-note').hidden = !!ORDER_LINE;
   $('#send-hint').textContent = ORDER_LINE
     ? 'Send order opens WhatsApp with your order written out. Press send there to finish.'
-    : 'Send order writes your order out so you can copy it.';
+    : 'Your order is written out as one message you can copy. Sending opens when our order line is confirmed.';
 
   function compose() {
     var out = ['FAB Juice Bar UK order', 'Name: ' + $('#f-name').value.trim(), 'Phone: ' + $('#f-phone').value.trim(), 'Method: ' + method()];
