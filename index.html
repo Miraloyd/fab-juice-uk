@@ -333,9 +333,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
    under them. The price never moves: the add button and the stepper share the one right-hand slot */
 .product {
   position: relative;
-  display: grid; grid-template-columns: 72px minmax(0, 1fr) 126px;
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) 138px;
   grid-template-areas: "media body control" "media ingr ingr";
   column-gap: var(--s-18); row-gap: var(--s-6);
+  align-content: start; /* r6 A2 (critic r5): a row stretched to its neighbour's height keeps the 6 px price-to-ingredients gap */
   padding: var(--s-18) 0; border-bottom: 1px solid var(--line);
 }
 .product__media { grid-area: media; }
@@ -372,7 +373,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .more:hover { text-decoration-thickness: 2px; }
 .more:active { background: var(--press-wash); }
 .product__control { display: flex; justify-content: flex-end; }
-.product__control .btn--add, .product__control .stepper { width: 126px; flex: none; }
+/* r6 A5 (critic r5): 44 px keys in a 138 px slot leave 44 px for the count, so "20" sits 9 px clear of each key */
+.product__control .btn--add, .product__control .stepper { width: 138px; flex: none; }
+.product__control .stepper__key { width: var(--tap); height: var(--tap); }
 .product__control .btn--add { padding-inline: var(--s-18); }
 
 /* stepper */
@@ -393,7 +396,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .stepper__key:active { transform: scale(.96); background: var(--raspberry-press); }
 .stepper__key:disabled { background: #e9b3c2; cursor: not-allowed; transform: none; }
 .stepper__value { flex: 1; text-align: center; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.stepper__qty { font: 700 var(--t-21)/1 var(--font-display); font-variant-numeric: tabular-nums; margin-right: var(--s-3); }
+.stepper__qty { font: 700 var(--t-21)/1 var(--font-display); font-variant-numeric: tabular-nums; } /* r6 A5: no right margin, the count is centred between the keys */
 .stepper--sm { height: 50px; }
 .stepper--sm .stepper__key { width: var(--tap); height: var(--tap); }
 .stepper--sm .stepper__value { font-size: var(--t-15); }
@@ -563,7 +566,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .category__photo { aspect-ratio: 3 / 1; }
   /* r3: two columns of named rows, each led by its square key at 90 (one system with the phone) */
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-36); }
-  .product { grid-template-columns: 90px minmax(0, 1fr) 126px; }
+  .product { grid-template-columns: 90px minmax(0, 1fr) 138px; }
   /* r5 R4 (critic r4): no "·" separator; size and price keep the phone's two lines at every width, so nothing wraps */
   .banner .pill { grid-column: 2; margin-top: var(--s-6); }
   .product__media { width: 90px; }
@@ -1275,11 +1278,11 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </div></div>
 </section>
 <section class="category" id="tigernut" aria-labelledby="tigernut-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-tigernut-desk-900.webp 900w, img/group-tigernut-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-tigernut-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-tigernut-phone-1080.jpg" width="1080" height="540" alt="A bottle of creamy FAB tigernut mylk against a warm wall" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="tigernut-title">Tigernut Mylk</h2><p class="category__sub">9 grab and go milk alternatives, 500 ml each.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-tigernut-desk-900.webp 900w, img/group-tigernut-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-tigernut-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-tigernut-phone-1080.jpg" width="1080" height="540" alt="The cap and shoulder of a bottle of creamy FAB tigernut mylk against pale boards" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="tigernut-title">Tigernut Mylk</h2><p class="category__sub">9 grab and go milk alternatives, 500 ml each.</p></div></header>
 <div class="group">
 <div class="grid">
 <article class="product product--photo" data-product data-name="Pure Tigernut Mylk (Unsweetened)" data-size="500 ml" data-thumb="img/prod-tn-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Tigernut Mylk (Unsweetened)</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1295,7 +1298,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk (Sweetened)" data-size="500 ml" data-thumb="img/prod-tn-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk (Sweetened)</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1311,7 +1314,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk (Sweet N Spicy)" data-size="500 ml" data-thumb="img/prod-tn-spicy-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-spicy-288.webp" srcset="img/prod-tn-spicy-144.webp 144w, img/prod-tn-spicy-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Golden tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-spicy-288.webp" srcset="img/prod-tn-spicy-144.webp 144w, img/prod-tn-spicy-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Golden sweet and spicy tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk (Sweet N Spicy)</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1327,7 +1330,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Banana" data-size="500 ml" data-thumb="img/prod-tn-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Banana</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1343,7 +1346,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Strawberry" data-size="500 ml" data-thumb="img/prod-tn-strawberry-213.webp">
-  <div class="tile product__media"><img src="img/prod-tn-strawberry-213.webp" srcset="img/prod-tn-strawberry-144.webp 144w, img/prod-tn-strawberry-213.webp 213w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Pink strawberry tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-strawberry-213.webp" srcset="img/prod-tn-strawberry-144.webp 144w, img/prod-tn-strawberry-213.webp 213w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Pink strawberry tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Strawberry</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1359,7 +1362,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Coffee" data-size="500 ml" data-thumb="img/prod-tn-coffee-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-coffee-288.webp" srcset="img/prod-tn-coffee-144.webp 144w, img/prod-tn-coffee-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Coffee tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-coffee-288.webp" srcset="img/prod-tn-coffee-144.webp 144w, img/prod-tn-coffee-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Coffee tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Coffee</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1375,7 +1378,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Matcha Green Tea" data-size="500 ml" data-thumb="img/prod-tn-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green matcha tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Matcha Green Tea</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1407,7 +1410,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Moringa" data-size="500 ml" data-thumb="img/prod-tn-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green tigernut mylk in a clear FAB cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green matcha tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Moringa</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1466,7 +1469,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     <h4 class="product__name">Nutty Granola Parfait</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
   </div>
-  <p class="product__ingr" id="ing-nutty-granola-parfait">Banana, apples, granola, Greek yogurt, almond, soya beans, walnuts, cashew peanuts, Brazil nuts, sunflower seed, pumpkin seeds, raisins, strawberry, grapes</p>
+  <p class="product__ingr" id="ing-nutty-granola-parfait">Banana, apples, granola, Greek yogurt, almond, soya beans, walnuts, Cashew Peanuts, Brazil nuts, sunflower seed, pumpkin seeds, raisins, strawberry, grapes</p>
   <div class="product__control">
     <button type="button" class="btn btn--primary btn--add" data-action="order" aria-describedby="ing-nutty-granola-parfait">Add<span class="vh"> Nutty Granola Parfait</span></button>
     <div class="stepper" role="group" aria-label="Nutty Granola Parfait quantity" hidden>
