@@ -142,13 +142,13 @@ a { color: inherit; }
 .btn:active { transform: scale(.98); }
 .btn--block { width: 100%; }
 .btn--primary { background: var(--gloss), var(--raspberry); color: #fff; box-shadow: var(--gloss-edge); }
-.btn--primary:hover { background: var(--gloss), var(--raspberry-hover); }
+@media (hover: hover) { .btn--primary:hover { background: var(--gloss), var(--raspberry-hover); } }
 .btn--primary:active { background: var(--raspberry-press); }
 .btn--light { background: linear-gradient(180deg, #fff 0%, #fff 50%, #f7f1ea 51%, #fff 100%); color: var(--ink); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .1), 0 9px 18px -9px rgba(60, 0, 20, .5); }
-.btn--light:hover { background: var(--ground); }
+@media (hover: hover) { .btn--light:hover { background: var(--ground); } }
 .btn--light:active { background: #efe7dc; }
 .btn--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
-.btn--quiet:hover { background: var(--hover-wash); }
+@media (hover: hover) { .btn--quiet:hover { background: var(--hover-wash); } }
 .btn--quiet:active { background: var(--press-wash); }
 
 .icon-btn {
@@ -156,12 +156,12 @@ a { color: inherit; }
   border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink);
   transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
-.icon-btn:hover { background: var(--hover-wash); }
+@media (hover: hover) { .icon-btn:hover { background: var(--hover-wash); } }
 .icon-btn:active { transform: scale(.96); background: var(--press-wash); }
 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: 3px; }
-.text-link:hover { text-decoration-thickness: 2px; color: var(--ink); }
+@media (hover: hover) { .text-link:hover { text-decoration-thickness: 2px; color: var(--ink); } }
 .text-link:active { color: var(--raspberry-press); }
 
 /* ---------- header ---------- */
@@ -173,7 +173,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 .site-header__inner { height: 100%; display: flex; align-items: center; gap: var(--s-18); }
 .brand { display: block; margin-left: calc(-1 * var(--s-6)); padding: var(--s-6); border-radius: var(--r-9); transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
-.brand:hover { background: var(--hover-wash); }
+@media (hover: hover) { .brand:hover { background: var(--hover-wash); } }
 .brand:active { background: var(--press-wash); transform: scale(.98); }
 .brand .logo { height: 39px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: var(--s-6); margin-left: auto; }
@@ -181,7 +181,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-9);
   border-radius: var(--r-9); font-weight: 600; text-decoration: none; text-underline-offset: 6px;
 }
-.site-nav__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--raspberry); }
+@media (hover: hover) { .site-nav__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--raspberry); } }
 .site-nav__link:active { color: var(--raspberry-press); }
 .site-nav__link--wide { display: none; }
 .basket-btn {
@@ -191,7 +191,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
 .basket-btn svg { margin-inline: auto; }
-.basket-btn:hover { background: var(--hover-wash); }
+@media (hover: hover) { .basket-btn:hover { background: var(--hover-wash); } }
 .basket-btn:active { transform: scale(.98); background: var(--press-wash); }
 .basket-btn__label { display: none; }
 .badge {
@@ -228,7 +228,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   display: none; align-items: center; min-height: var(--tap); padding: 0 var(--s-6);
   color: #fff; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; border-radius: var(--r-9);
 }
-.hero__link:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { .hero__link:hover { text-decoration-thickness: 2px; } }
 .hero__link:active { opacity: .85; }
 /* r5 R2: the phone shows its own 2:1 product crop under the raspberry block; 16:5 from 720 up (r4 D10: 1440x450) */
 .hero__photo { display: block; position: relative; overflow: hidden; background: #e9e4dc; aspect-ratio: 2 / 1; }
@@ -279,11 +279,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.chip:hover { background: var(--hover-wash); }
+@media (hover: hover) { .chip:hover { background: var(--hover-wash); } }
 .chip:active { transform: scale(.98); }
 .chip__count { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .chip[aria-current="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--ink); }
-.chip[aria-current="true"]:hover { background: var(--leaf-hover); border-color: var(--leaf-hover); }
+@media (hover: hover) { .chip[aria-current="true"]:hover { background: var(--leaf-hover); border-color: var(--leaf-hover); } }
 .chip[aria-current="true"] .chip__count { color: var(--ink); }
 
 /* ---------- menu ---------- */
@@ -305,6 +305,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .category__head { display: grid; gap: var(--s-9); padding-bottom: 0; }
 .category__photo { aspect-ratio: 5 / 2; border-radius: var(--r-18); background: #e9e4dc; }
 .category__photo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+/* r7 D2 (critic r6): the Tigernut cap sits at the very top of its file; the phone box (5:2) is wider than the file (2:1),
+   so a centred cover would cut the cap again. Anchor this band at the top. */
+.category__photo img[src*="group-tigernut"] { object-position: 50% 0; }
 .category__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-6) var(--s-18); }
 .category__title { font: 700 var(--t-27)/36px var(--font-display); letter-spacing: -.01em; color: var(--ink); }
 .category__sub { color: var(--muted); font-size: var(--t-15); line-height: 21px; }
@@ -370,7 +373,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   font-weight: 600; font-size: var(--t-15); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
   transition: background-color var(--fast) var(--ease);
 }
-.more:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { .more:hover { text-decoration-thickness: 2px; } }
 .more:active { background: var(--press-wash); }
 .product__control { display: flex; justify-content: flex-end; }
 /* r6 A5 (critic r5): 44 px keys in a 138 px slot leave 44 px for the count, so "20" sits 9 px clear of each key */
@@ -392,7 +395,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
 .stepper__key svg { stroke-width: 2.5; }
-.stepper__key:hover { background: var(--gloss), var(--raspberry-hover); }
+@media (hover: hover) { .stepper__key:hover { background: var(--gloss), var(--raspberry-hover); } }
 .stepper__key:active { transform: scale(.96); background: var(--raspberry-press); }
 .stepper__key:disabled { background: #e9b3c2; cursor: not-allowed; transform: none; }
 .stepper__value { flex: 1; text-align: center; font-weight: 600; color: var(--ink); white-space: nowrap; }
@@ -473,7 +476,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   font-size: var(--t-15); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
   transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
 }
-.line__remove:hover { color: var(--raspberry-press); text-decoration-thickness: 2px; }
+@media (hover: hover) { .line__remove:hover { color: var(--raspberry-press); text-decoration-thickness: 2px; } }
 .line__remove:active { background: var(--press-wash); color: var(--raspberry-press); }
 .basket__foot { display: grid; gap: var(--s-18); }
 
@@ -489,7 +492,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   transition: border-color var(--fast) var(--ease);
 }
 .field textarea { resize: vertical; }
-.field input:hover, .field textarea:hover { border-color: var(--ink); }
+@media (hover: hover) { .field input:hover, .field textarea:hover { border-color: var(--ink); } }
 .field input:focus-visible, .field textarea:focus-visible { border-color: var(--ink); }
 .field [aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
 .field__hint { color: var(--muted); font-size: var(--t-15); line-height: 21px; }
@@ -509,7 +512,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   border: 1px solid var(--line-strong); border-radius: var(--r-9); background: var(--surface); font-weight: 600; color: var(--ink);
   transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
-.choice:hover .choice__face { border-color: var(--ink); }
+@media (hover: hover) { .choice:hover .choice__face { border-color: var(--ink); } }
 .choice:active .choice__face { background: var(--press-wash); transform: scale(.98); }
 .choice__dot { width: 18px; height: 18px; flex: none; border-radius: var(--r-pill); box-shadow: inset 0 0 0 2px var(--ink); background: var(--surface); }
 .choice input:checked + .choice__face { border-color: var(--raspberry); background: var(--raspberry-tint); box-shadow: inset 0 0 0 1px var(--raspberry); }
@@ -654,10 +657,10 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
       </div>
     </div>
     <picture class="hero__photo">
-      <source media="(min-width: 720px)" type="image/webp" srcset="img/hero-desk-1440.webp 1440w, img/hero-desk-2400.webp 2400w" sizes="100vw" width="1440" height="450">
-      <source media="(min-width: 720px)" srcset="img/hero-desk-1440.jpg 1440w, img/hero-desk-2400.jpg 2400w" sizes="100vw" width="1440" height="450">
+      <source media="(min-width: 720px)" type="image/webp" srcset="img/hero-desk-1440.webp 1440w, img/hero-desk-2400.webp 2400w, img/hero-desk-2880.webp 2880w" sizes="100vw" width="1440" height="450">
+      <source media="(min-width: 720px)" srcset="img/hero-desk-1440.jpg 1440w, img/hero-desk-2400.jpg 2400w, img/hero-desk-2880.jpg 2880w" sizes="100vw" width="1440" height="450">
       <source type="image/webp" srcset="img/hero-phone-780.webp 780w, img/hero-phone-1170.webp 1170w" sizes="100vw" width="780" height="390">
-      <img src="img/hero-phone-780.jpg" srcset="img/hero-phone-780.jpg 780w, img/hero-phone-1170.jpg 1170w" sizes="100vw" width="780" height="390" alt="Six FAB cold press juices, orange, green, red and yellow, against white boards" fetchpriority="high" decoding="async">
+      <img src="img/hero-phone-780.jpg" srcset="img/hero-phone-780.jpg 780w, img/hero-phone-1170.jpg 1170w" sizes="100vw" width="780" height="390" alt="FAB cold press juices, orange, green, red and yellow, against white boards" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero__rule" aria-hidden="true"></div>
   </section>
@@ -1378,7 +1381,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Matcha Green Tea" data-size="500 ml" data-thumb="img/prod-tn-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green matcha tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Matcha Green Tea</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1410,7 +1413,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Moringa" data-size="500 ml" data-thumb="img/prod-tn-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green matcha tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green tigernut mylk, close up" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Moringa</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1950,7 +1953,7 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     current = i;
     chips.forEach(function (c, j) { if (j === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
     var c = chips[i];
-    var left = c.offsetLeft - track.offsetLeft - 18;
+    var left = c.offsetLeft - track.offsetLeft - 45; // r7 D6 (critic r6): clear of the 36 px left fade, plus 9
     if (track.scrollWidth > track.clientWidth) track.scrollTo({ left: Math.max(0, left), behavior: still.matches ? 'auto' : 'smooth' });
   }
   function onScroll() {
