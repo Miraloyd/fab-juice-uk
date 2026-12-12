@@ -16,16 +16,15 @@
 <meta property="og:image" content="https://miraloyd.github.io/fab-juice-uk/img/og-fabjuicebar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The FAB Juice Bar logo above a row of FAB juice bottles in the sun">
+<meta property="og:image:alt" content="The FAB Juice Bar logo above a row of FAB juice and smoothie bottles">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@600;700&display=swap">
 <style>
-/* FAB Juice Bar UK, r2. Concept A "Clear Glass" with the raspberry hero block (06 D1).
-   Every value below comes from these tokens. Spacing on base 3: 3 6 9 18 27 36 54 72 81 108. */
+
 :root {
-  /* colour: measured master hexes (00 section 2) plus neutrals */
   --raspberry: #d11e4f;
   --raspberry-hover: #ba1844;
   --raspberry-press: #9f143a;
@@ -44,49 +43,32 @@
   --line: rgba(28, 28, 28, .12);
   --line-strong: rgba(28, 28, 28, .32);
   --error: #a3102b;
-
-  /* type: Outfit display, Figtree body (06 D2); scale 12 15 18 21 27 36 54 72 (72 added in r2 for the 1440 headline, critic item 9) */
   --font-display: "Outfit", "Figtree", system-ui, sans-serif;
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --t-12: 12px; --t-15: 15px; --t-18: 18px; --t-21: 21px; --t-27: 27px; --t-36: 36px; --t-54: 54px; --t-72: 72px;
-
-  /* space */
   --s-3: 3px; --s-6: 6px; --s-9: 9px; --s-18: 18px; --s-27: 27px; --s-36: 36px;
   --s-54: 54px; --s-72: 72px; --s-81: 81px; --s-108: 108px;
-
-  /* layout */
   --header-h: 54px;
   --chips-h: 54px;
   --gutter: var(--s-18);
   --basket-w: 432px;
   --tap: 44px;
   --control: 54px;
-
-  /* radii by hierarchy: small parts 9, tiles and panels 18, capsules round */
   --r-9: 9px; --r-18: 18px; --r-pill: 999px;
-
-  /* gloss: one top light, one fine inner highlight (06 D1) */
   --gloss: linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .08) 48%, rgba(255, 255, 255, 0) 50%);
   --gloss-edge: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(0, 0, 0, .14);
   --panel-shadow: 0 27px 54px -27px rgba(40, 20, 10, .28);
-
-  /* motion: quiet, 150 to 240 ms (03 section 8) */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --fast: 150ms;
   --med: 240ms;
-
-  /* focus: a black 3 px OUTLINE, 3 px offset. An outline, never a box-shadow, so no component shadow can hide it
-     (design-qa r1 HIGH 1 and 2). Black is 3:1 or better on every surface here: white, warm white, raspberry 4.1, leaf 7.9. */
   --focus: 3px solid #000;
 }
-
 @media (min-width: 1080px) {
   :root { --header-h: 72px; --gutter: var(--s-54); }
 }
 @media (min-width: 720px) and (max-width: 1079px) {
   :root { --gutter: var(--s-36); }
 }
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--chips-h) + var(--s-18)); }
 html.is-locked, html.is-locked body { overflow: hidden; }
@@ -107,30 +89,22 @@ button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; padding: 0; }
 [hidden] { display: none !important; }
 a { color: inherit; }
-
 .vh { position: absolute !important; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
 .muted { color: var(--muted); }
-
-/* focus-visible: one ring for every control, drawn as an outline */
 :where(a, button, input, textarea, [tabindex]):focus { outline: none; }
 :where(a, button, input, textarea, [tabindex]):focus-visible { outline: var(--focus); outline-offset: 3px; }
 .choice input:focus-visible + .choice__face { outline: var(--focus); outline-offset: 3px; }
 @media (forced-colors: active) {
   :where(a, button, input, textarea, [tabindex]):focus-visible { outline: 3px solid CanvasText; }
 }
-
 .skip {
   position: fixed; left: var(--s-9); top: var(--s-9); z-index: 100;
   padding: var(--s-9) var(--s-18); background: var(--ink); color: #fff; border-radius: var(--r-9);
   text-decoration: none; font-weight: 600; transform: translateY(-200%);
 }
 .skip:focus-visible { transform: none; outline-color: #fff; }
-
-/* "Price to confirm": one muted line, sentence case (critic r1 item 3) */
 .price { color: var(--muted); font-size: var(--t-15); line-height: 21px; font-weight: 500; }
-
-/* ---------- buttons ---------- */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-9);
   min-height: var(--control); padding: 0 var(--s-27);
@@ -150,7 +124,6 @@ a { color: inherit; }
 .btn--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
 @media (hover: hover) { .btn--quiet:hover { background: var(--hover-wash); } }
 .btn--quiet:active { background: var(--press-wash); }
-
 .icon-btn {
   display: inline-grid; place-items: center; width: var(--tap); height: var(--tap);
   border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink);
@@ -159,12 +132,9 @@ a { color: inherit; }
 @media (hover: hover) { .icon-btn:hover { background: var(--hover-wash); } }
 .icon-btn:active { transform: scale(.96); background: var(--press-wash); }
 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
 .text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: 3px; }
 @media (hover: hover) { .text-link:hover { text-decoration-thickness: 2px; color: var(--ink); } }
 .text-link:active { color: var(--raspberry-press); }
-
-/* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
   height: var(--header-h);
@@ -203,16 +173,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 .badge.is-bump { animation: bump var(--med) var(--ease); }
 @keyframes bump { 50% { transform: scale(1.25); } }
-
-/* ---------- hero: the raspberry block, then the photo full bleed ---------- */
 .hero {
   position: relative; color: #fff;
   background-color: var(--raspberry);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .12) 0, rgba(255, 255, 255, 0) 81px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
 }
-/* r3 phone (critic r2 item 4): the raspberry block names the drinks and the menu starts on the first screen;
-   no hero photo and no hero buttons below 720 (the chip bar sits right under the block) */
 .hero__inner { display: grid; padding-top: var(--s-36); padding-bottom: var(--s-36); }
 .hero__actions { display: none; }
 .hero__eyebrow { display: flex; align-items: center; gap: var(--s-9); font-weight: 600; font-size: var(--t-15); line-height: 21px; color: #fff; }
@@ -230,11 +196,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 @media (hover: hover) { .hero__link:hover { text-decoration-thickness: 2px; } }
 .hero__link:active { opacity: .85; }
-/* r5 R2: the phone shows its own 2:1 product crop under the raspberry block; 16:5 from 720 up (r4 D10: 1440x450) */
-.hero__photo { display: block; position: relative; overflow: hidden; background: #e9e4dc; aspect-ratio: 2 / 1; }
+.hero__photo { display: block; position: relative; overflow: hidden; background: #f1f0eb; aspect-ratio: 5 / 4; }
 @media (min-width: 720px) { .hero__photo { aspect-ratio: 16 / 5; } }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-/* the glass: a specular band, swept once on load */
 .hero__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(112deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .26) 38%, rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, 0) 54%);
@@ -242,8 +206,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 @keyframes sweep { from { transform: translateX(-70%); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(40%); opacity: 0; } }
 .hero__rule { height: 6px; background: var(--leaf); }
-
-/* ---------- chip bar ---------- */
 .chips {
   position: sticky; top: var(--header-h); z-index: 30;
   height: var(--chips-h);
@@ -257,7 +219,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   transition: opacity var(--fast) var(--ease);
 }
 .chips.at-end::after { opacity: 0; }
-/* r5 R10: the left edge fades too, so a chip scrolled off the left reads as more to swipe */
 .chips::before {
   content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: var(--s-36); pointer-events: none; z-index: 1;
   background: linear-gradient(270deg, rgba(250, 247, 242, 0), var(--ground));
@@ -282,15 +243,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media (hover: hover) { .chip:hover { background: var(--hover-wash); } }
 .chip:active { transform: scale(.98); }
 .chip__count { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) {
+  .chip__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .chip[aria-current="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--ink); }
 @media (hover: hover) { .chip[aria-current="true"]:hover { background: var(--leaf-hover); border-color: var(--leaf-hover); } }
 .chip[aria-current="true"] .chip__count { color: var(--ink); }
-
-/* ---------- menu ---------- */
 .menu-layout { display: block; }
 .menu { min-width: 0; outline: none; }
-/* the one sample-menu banner (critic r1 item 3) */
-/* the chip bar is sticky only inside this wrapper, so it lets go after the menu (critic r2 item 9) */
 .menu-wrap { position: relative; }
 .banner {
   margin-top: var(--s-18); padding: var(--s-9) var(--s-18) var(--s-9) var(--s-18);
@@ -301,21 +261,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .banner__label::before { content: ""; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--raspberry); }
 .banner__text { color: var(--text); font-size: var(--t-15); line-height: 21px; max-width: 72ch; }
 .category { padding-top: var(--s-36); scroll-margin-top: calc(var(--header-h) + var(--chips-h)); }
+#how, #about { scroll-margin-top: calc(0px - var(--chips-h)); }
 .category:first-of-type { padding-top: var(--s-18); }
 .category__head { display: grid; gap: var(--s-9); padding-bottom: 0; }
 .category__photo { aspect-ratio: 5 / 2; border-radius: var(--r-18); background: #e9e4dc; }
 .category__photo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
-/* r7 D2 (critic r6): the Tigernut cap sits at the very top of its file; the phone box (5:2) is wider than the file (2:1),
-   so a centred cover would cut the cap again. Anchor this band at the top. */
 .category__photo img[src*="group-tigernut"] { object-position: 50% 0; }
-.category__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-6) var(--s-18); }
+.category__text { display: grid; gap: var(--s-6); }
 .category__title { font: 700 var(--t-27)/36px var(--font-display); letter-spacing: -.01em; color: var(--ink); }
 .category__sub { color: var(--muted); font-size: var(--t-15); line-height: 21px; }
-.group { padding-top: var(--s-9); }
-/* r4 D4 and D5: the one designed on-hold pill (hero, beside the action; banner; beside the submit) */
+.group { padding-top: var(--s-9); container-type: inline-size; }
+@container (min-width: 770px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-36); }
+  .grid .product:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+}
 .pill {
   display: inline-flex; align-items: center; gap: var(--s-9); justify-self: start; width: max-content; max-width: 100%;
-  min-height: 30px; padding: 0 var(--s-18) 0 var(--s-9); border-radius: var(--r-pill); /* r5 R5: dot concentric with the end cap */
+  min-height: 30px; padding: 0 var(--s-18) 0 var(--s-9); border-radius: var(--r-pill); 
   background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong);
   font-size: var(--t-15); line-height: 21px; font-weight: 600; color: var(--ink);
 }
@@ -329,17 +291,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   font: 600 var(--t-18)/27px var(--font-display); color: var(--ink);
 }
 .group__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-/* product (r3): a text row everywhere, led by a small square colour key or her own photo (critic r2 items 2, 6, 8) */
 .grid { display: grid; }
-/* r4 D7 and D8: a compact row; photo, name and price on one line with the add slot on the right; the ingredients run
-   under them. The price never moves: the add button and the stepper share the one right-hand slot */
 .product {
   position: relative;
   display: grid; grid-template-columns: 72px minmax(0, 1fr) 138px;
   grid-template-areas: "media body control" "media ingr ingr";
   column-gap: var(--s-18); row-gap: var(--s-6);
-  align-content: start; /* r6 A2 (critic r5): a row stretched to its neighbour's height keeps the 6 px price-to-ingredients gap */
+  align-content: start; 
   padding: var(--s-18) 0; border-bottom: 1px solid var(--line);
 }
 .product__media { grid-area: media; }
@@ -365,7 +323,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .product__body { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .product__name { font: 600 var(--t-18)/27px var(--font-display); color: var(--ink); }
 .product__size { color: var(--muted); font-size: var(--t-15); line-height: 21px; font-variant-numeric: tabular-nums; }
-/* every ingredient shows, never clamped: allergen-bearing words must be visible (critic r2 item 6, FSA distance selling) */
 .product__ingr { font-size: var(--t-15); line-height: 21px; color: var(--text); }
 .more {
   min-height: var(--tap); margin-bottom: calc(-1 * var(--s-9)); padding: 0 var(--s-6); margin-left: calc(-1 * var(--s-6));
@@ -376,12 +333,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media (hover: hover) { .more:hover { text-decoration-thickness: 2px; } }
 .more:active { background: var(--press-wash); }
 .product__control { display: flex; justify-content: flex-end; }
-/* r6 A5 (critic r5): 44 px keys in a 138 px slot leave 44 px for the count, so "20" sits 9 px clear of each key */
 .product__control .btn--add, .product__control .stepper { width: 138px; flex: none; }
 .product__control .stepper__key { width: var(--tap); height: var(--tap); }
 .product__control .btn--add { padding-inline: var(--s-18); }
-
-/* stepper */
+@media (min-width: 360px) and (max-width: 374px) {
+  .product { grid-template-columns: 72px minmax(0, 1fr) 128px; }
+  .product__control .btn--add, .product__control .stepper { width: 128px; }
+}
+@media (max-width: 359px) {
+  .product { grid-template-columns: 72px minmax(0, 1fr); grid-template-areas: "media body" "media ingr" "media control"; }
+  .product__control { justify-content: flex-start; }
+}
 .stepper {
   display: flex; align-items: center; justify-content: space-between;
   height: var(--control); padding: var(--s-3);
@@ -399,13 +361,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .stepper__key:active { transform: scale(.96); background: var(--raspberry-press); }
 .stepper__key:disabled { background: #e9b3c2; cursor: not-allowed; transform: none; }
 .stepper__value { flex: 1; text-align: center; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.stepper__qty { font: 700 var(--t-21)/1 var(--font-display); font-variant-numeric: tabular-nums; } /* r6 A5: no right margin, the count is centred between the keys */
+.stepper__qty { font: 700 var(--t-21)/1 var(--font-display); font-variant-numeric: tabular-nums; } 
 .stepper--sm { height: 50px; }
 .stepper--sm .stepper__key { width: var(--tap); height: var(--tap); }
 .stepper--sm .stepper__value { font-size: var(--t-15); }
 .stepper--sm .stepper__qty { font-size: var(--t-18); }
-
-/* ---------- how ordering works ---------- */
 .how { margin-top: var(--s-54); padding: var(--s-54) 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-title { font: 700 var(--t-27)/36px var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
 .how__steps { display: grid; gap: var(--s-27); margin-top: var(--s-27); }
@@ -418,15 +378,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 .how__step h3 { font: 600 var(--t-21)/27px var(--font-display); color: var(--ink); padding-top: var(--s-3); }
 .how__step p { margin-top: var(--s-6); color: var(--text); }
-
-/* ---------- about ---------- */
 .about { padding: var(--s-54) 0; }
 .about__inner { display: grid; gap: var(--s-27); }
-.about__media { border-radius: var(--r-18); aspect-ratio: 4 / 5; background: #d9cbb8; } /* r4 D9: 4:5 at every width */
+.about__media { border-radius: var(--r-18); aspect-ratio: 4 / 5; background: #d9cbb8; } 
 .about__copy { display: grid; gap: var(--s-18); align-content: start; max-width: 60ch; }
 .about__promise { font: 600 var(--t-21)/27px var(--font-display); color: var(--raspberry); }
-
-/* ---------- footer ---------- */
 .footer { background: var(--surface); border-top: 1px solid var(--line); padding: var(--s-54) 0 var(--s-36); font-size: var(--t-15); line-height: 21px; }
 .footer__grid { display: grid; gap: var(--s-36); }
 .footer__grid p + p { margin-top: var(--s-9); }
@@ -434,8 +390,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .footer__title { font: 600 var(--t-18)/27px var(--font-display); color: var(--ink); margin-bottom: var(--s-9); }
 .footer__links { display: grid; }
 .footer__links a, .about__copy .text-link { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
-
-/* ---------- basket: one component, sheet on the phone, panel at 1080 ---------- */
 .basket {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   max-height: 90vh; max-height: 90dvh;
@@ -479,8 +433,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media (hover: hover) { .line__remove:hover { color: var(--raspberry-press); text-decoration-thickness: 2px; } }
 .line__remove:active { background: var(--press-wash); color: var(--raspberry-press); }
 .basket__foot { display: grid; gap: var(--s-18); }
-
-/* form */
 .form { gap: var(--s-27); }
 .field { display: grid; gap: var(--s-6); border: 0; padding: 0; min-width: 0; }
 .field label, .field legend { font-weight: 600; color: var(--ink); padding: 0; }
@@ -492,6 +444,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   transition: border-color var(--fast) var(--ease);
 }
 .field textarea { resize: vertical; }
+.field input, .field textarea { scroll-margin: 54px 0 36px; }
 @media (hover: hover) { .field input:hover, .field textarea:hover { border-color: var(--ink); } }
 .field input:focus-visible, .field textarea:focus-visible { border-color: var(--ink); }
 .field [aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
@@ -499,7 +452,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .field__hint--end { justify-self: end; font-variant-numeric: tabular-nums; }
 .field__error { display: flex; align-items: flex-start; gap: var(--s-6); color: var(--error); font-size: var(--t-15); line-height: 21px; font-weight: 600; }
 .field__error svg { flex: none; margin-top: 1px; }
-/* the one allergen line, before the order is sent (FSA distance selling; critic r1 item 8, D11) */
 .allergy {
   padding: var(--s-9) var(--s-18); border-radius: var(--r-9); background: var(--raspberry-tint);
   color: var(--ink); font-size: var(--t-15); line-height: 21px; font-weight: 600; margin-bottom: var(--s-9);
@@ -520,8 +472,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .field.is-invalid .choice__face { border-color: var(--error); }
 .form__actions { display: grid; grid-template-columns: auto 1fr; gap: var(--s-9); }
 .form__after { font-size: var(--t-15); line-height: 21px; margin-top: calc(-1 * var(--s-9)); }
-
-/* after Send order */
 .done { justify-items: start; }
 .done > .btn, .done > textarea, .done > .done__label { justify-self: stretch; }
 .done__mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: var(--r-pill); background: var(--leaf); color: var(--ink); }
@@ -530,12 +480,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .done__mark--neutral svg { stroke-width: 1.75; }
 .done__title { font: 700 var(--t-27)/36px var(--font-display); color: var(--ink); }
 .done__label { font-weight: 600; color: var(--ink); }
-/* r5 R1: the on-hold pill and its one line sit under the title, tight to each other */
 .done > .pill + .done__note { margin-top: calc(-1 * var(--s-9)); font-size: var(--t-15); line-height: 21px; }
 .order-text { font-size: var(--t-15); line-height: 21px; background: var(--ground); white-space: pre-wrap; resize: none; }
-.copy-status { min-height: 21px; font-size: var(--t-15); line-height: 21px; font-weight: 600; margin-top: calc(-1 * var(--s-9)); }
-
-/* phone order bar */
+.copy-status { min-height: 42px; font-size: var(--t-15); line-height: 21px; font-weight: 600; margin-top: calc(-1 * var(--s-9)); }
 .orderbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   display: flex; align-items: center; gap: var(--s-18);
@@ -548,12 +495,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .orderbar__info { flex: 1; min-width: 0; display: grid; }
 .orderbar__count { font: 700 var(--t-18)/27px var(--font-display); color: var(--ink); white-space: nowrap; }
 .orderbar__btn { flex: none; }
+html.has-bar { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-
 .scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .45); opacity: 0; transition: opacity var(--med) var(--ease); }
 .scrim.is-on { opacity: 1; }
-
-/* ---------- 720: tiles on a shelf, the name set on the flavour tile ---------- */
 @media (min-width: 720px) {
   .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-54); align-items: end; padding-top: var(--s-54); padding-bottom: var(--s-54); }
   .hero__eyebrow { grid-column: 1 / -1; }
@@ -566,21 +511,16 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .category { padding-top: var(--s-54); }
   .category:first-of-type { padding-top: var(--s-36); }
   .category__head { gap: var(--s-18); }
+  .category__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-6) var(--s-18); }
   .category__photo { aspect-ratio: 3 / 1; }
-  /* r3: two columns of named rows, each led by its square key at 90 (one system with the phone) */
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-36); }
   .product { grid-template-columns: 90px minmax(0, 1fr) 138px; }
-  /* r5 R4 (critic r4): no "·" separator; size and price keep the phone's two lines at every width, so nothing wraps */
   .banner .pill { grid-column: 2; margin-top: var(--s-6); }
   .product__media { width: 90px; }
-  .grid .product:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
   .how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-36); }
   .about__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-54); align-items: center; }
   .about__media { aspect-ratio: 4 / 5; }
   .footer__grid { grid-template-columns: 1.2fr 1fr 1.2fr; }
 }
-
-/* ---------- 1080: the order panel sits beside the menu ---------- */
 @media (min-width: 1080px) {
   .brand .logo { height: 54px; }
   .site-nav { gap: var(--s-9); }
@@ -603,16 +543,23 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     max-height: calc(100vh - var(--header-h) - var(--chips-h) - var(--s-54));
     transform: none; visibility: visible; transition: none;
     border-radius: var(--r-18); border: 1px solid var(--line); box-shadow: var(--panel-shadow);
+    overflow: clip; 
   }
   .basket__grip, .basket__close, [data-panel="empty"] [data-browse] { display: none; }
   .basket__head { padding: var(--s-27) var(--s-27) var(--s-9); }
-  .basket__body { padding: var(--s-9) var(--s-27) var(--s-27); }
+  .basket__body {
+    padding: var(--s-9) var(--s-27) var(--s-27); overscroll-behavior: auto; scroll-padding-block: var(--s-18);
+    background: linear-gradient(var(--surface) 40%, transparent) top / 100% 36px no-repeat local,
+      linear-gradient(transparent, var(--surface) 60%) bottom / 100% 54px no-repeat local,
+      linear-gradient(rgba(38, 20, 26, .14), transparent) top / 100% 9px no-repeat scroll,
+      linear-gradient(transparent, rgba(38, 20, 26, .2)) bottom / 100% 18px no-repeat scroll;
+  }
   .orderbar, .scrim { display: none !important; }
+  html.has-bar { scroll-padding-bottom: 0; }
   html.has-bar body { padding-bottom: 0; }
   .how { margin-top: var(--s-81); padding: var(--s-81) 0; }
   .about { padding: var(--s-81) 0; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .tile img { transform: none !important; }
@@ -659,8 +606,8 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     <picture class="hero__photo">
       <source media="(min-width: 720px)" type="image/webp" srcset="img/hero-desk-1440.webp 1440w, img/hero-desk-2400.webp 2400w, img/hero-desk-2880.webp 2880w" sizes="100vw" width="1440" height="450">
       <source media="(min-width: 720px)" srcset="img/hero-desk-1440.jpg 1440w, img/hero-desk-2400.jpg 2400w, img/hero-desk-2880.jpg 2880w" sizes="100vw" width="1440" height="450">
-      <source type="image/webp" srcset="img/hero-phone-780.webp 780w, img/hero-phone-1170.webp 1170w" sizes="100vw" width="780" height="390">
-      <img src="img/hero-phone-780.jpg" srcset="img/hero-phone-780.jpg 780w, img/hero-phone-1170.jpg 1170w" sizes="100vw" width="780" height="390" alt="FAB cold press juices, orange, green, red and yellow, against white boards" fetchpriority="high" decoding="async">
+      <source type="image/webp" srcset="img/hero-phone-780.webp 780w, img/hero-phone-1170.webp 1170w" sizes="100vw" width="780" height="624">
+      <img src="img/hero-phone-780.jpg" srcset="img/hero-phone-780.jpg 780w, img/hero-phone-1170.jpg 1170w" sizes="100vw" width="780" height="624" alt="FAB cold pressed juices and smoothies standing in a row of bright bottles, orange, red and green among them" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero__rule" aria-hidden="true"></div>
   </section>
@@ -683,12 +630,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
         <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Allergens to confirm</p>
       </div>
 <section class="category" id="smoothies" aria-labelledby="smoothies-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-smoothies-desk-900.webp 900w, img/group-smoothies-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-smoothies-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-smoothies-phone-1080.jpg" width="1080" height="540" alt="Two creamy smoothies in clear FAB cups on burlap" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="smoothies-title">Smoothies</h2><p class="category__sub">18 smoothies, 500 ml each.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-smoothies-desk-900.webp 900w, img/group-smoothies-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-smoothies-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="432"><img src="img/group-smoothies-phone-1080.jpg" width="1080" height="432" alt="Four FAB smoothies standing in a row, cream, peach, red and pale green" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="smoothies-title">Smoothies</h2><p class="category__sub">18 smoothies, 500 ml each.</p></div></header>
 <div class="group">
 <h3 class="group__title"><span>Signature</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Mixed Berry Blush" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB smoothie" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mixed Berry Blush</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -703,8 +650,8 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--swatch" data-product data-name="Black Forest" data-size="500 ml" data-thumb="img/sw-black-forest.png">
-  <div class="tile product__media"><img src="img/sw-black-forest.png" width="216" height="216" alt="" decoding="async"></div>
+<article class="product product--photo" data-product data-name="Black Forest" data-size="500 ml" data-thumb="img/prod-red-288.webp">
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB smoothie" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Black Forest</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -720,7 +667,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Granola Crunch" data-size="500 ml" data-thumb="img/prod-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A creamy drink in a FAB bottle" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of creamy FAB smoothie" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Granola Crunch</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -740,7 +687,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <h3 class="group__title"><span>Exotic</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Strawberry Sunrise" data-size="500 ml" data-thumb="img/prod-peach-288.webp">
-  <div class="tile product__media"><img src="img/prod-peach-288.webp" srcset="img/prod-peach-144.webp 144w, img/prod-peach-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A peach pink smoothie in a FAB bottle" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-peach-288.webp" srcset="img/prod-peach-144.webp 144w, img/prod-peach-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of peach pink FAB smoothie" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Strawberry Sunrise</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -756,7 +703,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Plum-Berry" data-size="500 ml" data-thumb="img/prod-peach-288.webp">
-  <div class="tile product__media"><img src="img/prod-peach-288.webp" srcset="img/prod-peach-144.webp 144w, img/prod-peach-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A peach pink smoothie in a FAB bottle" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-peach-288.webp" srcset="img/prod-peach-144.webp 144w, img/prod-peach-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of peach pink FAB smoothie" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Plum-Berry</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -772,7 +719,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pink Beauty" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB smoothie" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pink Beauty</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -788,7 +735,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Fig Tree" data-size="500 ml" data-thumb="img/prod-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A creamy drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of creamy FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Fig Tree</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -808,7 +755,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <h3 class="group__title"><span>Classic</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Pineapple Paradise" data-size="500 ml" data-thumb="img/prod-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A creamy drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of creamy FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pineapple Paradise</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -824,7 +771,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Mango Mania" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mango Mania</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -840,7 +787,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tropical Sunshine" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tropical Sunshine</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -856,7 +803,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Mango Lassi" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mango Lassi</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -872,7 +819,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Watermelon Hydra" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Watermelon Hydra</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -892,7 +839,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <h3 class="group__title"><span>Creamy</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Banana Buzz" data-size="500 ml" data-thumb="img/prod-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A creamy drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of creamy FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Banana Buzz</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -908,7 +855,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Banana Latte" data-size="500 ml" data-thumb="img/prod-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A creamy drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of creamy FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Banana Latte</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -940,7 +887,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="PB Mood" data-size="500 ml" data-thumb="img/prod-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A creamy drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-cream-288.webp" srcset="img/prod-cream-144.webp 144w, img/prod-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of creamy FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">PB Mood</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -960,7 +907,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <h3 class="group__title"><span>Green</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Green Light" data-size="500 ml" data-thumb="img/prod-green-light-288.webp">
-  <div class="tile product__media"><img src="img/prod-green-light-288.webp" srcset="img/prod-green-light-144.webp 144w, img/prod-green-light-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bright green smoothie in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-green-light-288.webp" srcset="img/prod-green-light-144.webp 144w, img/prod-green-light-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of bright green FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Green Light</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -976,7 +923,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Go Green" data-size="500 ml" data-thumb="img/prod-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-green-288.webp" srcset="img/prod-green-144.webp 144w, img/prod-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A pale green drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-green-288.webp" srcset="img/prod-green-144.webp 144w, img/prod-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of pale green FAB smoothie" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Go Green</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -994,12 +941,12 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </div></div>
 </section>
 <section class="category" id="cold-press" aria-labelledby="cold-press-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-cold-press-desk-900.webp 900w, img/group-cold-press-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-cold-press-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="541"><img src="img/group-cold-press-phone-1080.jpg" width="1080" height="541" alt="FAB cold press juices in orange, green, red and yellow, lined up" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="cold-press-title">Cold Press Juices</h2><p class="category__sub">17 cold press juices, 500 ml each.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-cold-press-desk-900.webp 900w, img/group-cold-press-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-cold-press-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="432"><img src="img/group-cold-press-phone-1080.jpg" width="1080" height="432" alt="Four FAB cold pressed juices standing in a row, orange, green, red and yellow" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="cold-press-title">Cold Press Juices</h2><p class="category__sub">17 cold press juices, 500 ml each.</p></div></header>
 <div class="group">
 <h3 class="group__title"><span>Blends</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Beet Revolution" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Beet Revolution</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1015,7 +962,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Revive" data-size="500 ml" data-thumb="img/prod-orange-288.webp">
-  <div class="tile product__media"><img src="img/prod-orange-288.webp" srcset="img/prod-orange-144.webp 144w, img/prod-orange-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="An orange drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-orange-288.webp" srcset="img/prod-orange-144.webp 144w, img/prod-orange-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of orange FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Revive</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1031,7 +978,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Restore" data-size="500 ml" data-thumb="img/prod-orange-288.webp">
-  <div class="tile product__media"><img src="img/prod-orange-288.webp" srcset="img/prod-orange-144.webp 144w, img/prod-orange-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="An orange drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-orange-288.webp" srcset="img/prod-orange-144.webp 144w, img/prod-orange-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of orange FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Restore</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1047,7 +994,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Watermelon Crush" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Watermelon Crush</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1063,7 +1010,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pineapple Passion" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pineapple Passion</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1083,7 +1030,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <h3 class="group__title"><span>Pure</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Pure Orange Juice" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Orange Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1099,7 +1046,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pure Pineapple Juice" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Pineapple Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1115,7 +1062,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pure Apple Juice" data-size="500 ml" data-thumb="img/prod-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-green-288.webp" srcset="img/prod-green-144.webp 144w, img/prod-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A pale green drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-green-288.webp" srcset="img/prod-green-144.webp 144w, img/prod-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of pale green FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Apple Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1131,7 +1078,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pure Carrot Juice" data-size="500 ml" data-thumb="img/prod-orange-288.webp">
-  <div class="tile product__media"><img src="img/prod-orange-288.webp" srcset="img/prod-orange-144.webp 144w, img/prod-orange-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="An orange drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-orange-288.webp" srcset="img/prod-orange-144.webp 144w, img/prod-orange-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of orange FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Carrot Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1147,7 +1094,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pure Cucumber Juice" data-size="500 ml" data-thumb="img/prod-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-green-288.webp" srcset="img/prod-green-144.webp 144w, img/prod-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A pale green drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-green-288.webp" srcset="img/prod-green-144.webp 144w, img/prod-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of pale green FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Cucumber Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1163,7 +1110,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pure Watermelon Juice" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Watermelon Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1179,7 +1126,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Pure Sugarcane Juice" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Sugarcane Juice</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1199,7 +1146,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <h3 class="group__title"><span>Lemonades</span></h3>
 <div class="grid">
 <article class="product product--photo" data-product data-name="Nature’s Limeade" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nature’s Limeade</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1215,7 +1162,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Nature’s Lemonade" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nature’s Lemonade</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1231,7 +1178,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Nature’s Gingerade" data-size="500 ml" data-thumb="img/prod-yellow-288.webp">
-  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A golden yellow drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-yellow-288.webp" srcset="img/prod-yellow-144.webp 144w, img/prod-yellow-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of golden yellow FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nature’s Gingerade</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1247,7 +1194,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Watermelon Lemonade" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Watermelon Lemonade</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1263,7 +1210,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Beet Lemonade" data-size="500 ml" data-thumb="img/prod-red-288.webp">
-  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A red drink in a FAB bottle" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-red-288.webp" srcset="img/prod-red-144.webp 144w, img/prod-red-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bottle of red FAB juice" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Beet Lemonade</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1281,11 +1228,11 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </div></div>
 </section>
 <section class="category" id="tigernut" aria-labelledby="tigernut-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-tigernut-desk-900.webp 900w, img/group-tigernut-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-tigernut-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-tigernut-phone-1080.jpg" width="1080" height="540" alt="The cap and shoulder of a bottle of creamy FAB tigernut mylk against pale boards" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="tigernut-title">Tigernut Mylk</h2><p class="category__sub">9 grab and go milk alternatives, 500 ml each.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-tigernut-desk-900.webp 900w, img/group-tigernut-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-tigernut-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="432"><img src="img/group-tigernut-phone-1080.jpg" width="1080" height="432" alt="Three cups of FAB tigernut mylk, plain, strawberry and coffee" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="tigernut-title">Tigernut Mylk</h2><p class="category__sub">9 grab and go milk alternatives, 500 ml each.</p></div></header>
 <div class="group">
 <div class="grid">
 <article class="product product--photo" data-product data-name="Pure Tigernut Mylk (Unsweetened)" data-size="500 ml" data-thumb="img/prod-tn-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of creamy FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Pure Tigernut Mylk (Unsweetened)</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1301,7 +1248,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk (Sweetened)" data-size="500 ml" data-thumb="img/prod-tn-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of creamy FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk (Sweetened)</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1317,7 +1264,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk (Sweet N Spicy)" data-size="500 ml" data-thumb="img/prod-tn-spicy-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-spicy-288.webp" srcset="img/prod-tn-spicy-144.webp 144w, img/prod-tn-spicy-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Golden sweet and spicy tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-spicy-288.webp" srcset="img/prod-tn-spicy-144.webp 144w, img/prod-tn-spicy-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of golden FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk (Sweet N Spicy)</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1333,7 +1280,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Banana" data-size="500 ml" data-thumb="img/prod-tn-cream-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Creamy tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-cream-288.webp" srcset="img/prod-tn-cream-144.webp 144w, img/prod-tn-cream-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of creamy FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Banana</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1348,8 +1295,8 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     </div>
   </div>
 </article>
-<article class="product product--photo" data-product data-name="Tigernut Mylk N Strawberry" data-size="500 ml" data-thumb="img/prod-tn-strawberry-213.webp">
-  <div class="tile product__media"><img src="img/prod-tn-strawberry-213.webp" srcset="img/prod-tn-strawberry-144.webp 144w, img/prod-tn-strawberry-213.webp 213w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Pink strawberry tigernut mylk, close up" loading="lazy" decoding="async"></div>
+<article class="product product--photo" data-product data-name="Tigernut Mylk N Strawberry" data-size="500 ml" data-thumb="img/prod-tn-strawberry-288.webp">
+  <div class="tile product__media"><img src="img/prod-tn-strawberry-288.webp" srcset="img/prod-tn-strawberry-144.webp 144w, img/prod-tn-strawberry-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of pink strawberry FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Strawberry</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1365,7 +1312,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Coffee" data-size="500 ml" data-thumb="img/prod-tn-coffee-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-coffee-288.webp" srcset="img/prod-tn-coffee-144.webp 144w, img/prod-tn-coffee-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Coffee tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-coffee-288.webp" srcset="img/prod-tn-coffee-144.webp 144w, img/prod-tn-coffee-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of coffee FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Coffee</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1381,7 +1328,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Matcha Green Tea" data-size="500 ml" data-thumb="img/prod-tn-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of green FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Matcha Green Tea</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1402,7 +1349,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     <h4 class="product__name">Tigernut Mylk N Cocoa</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
   </div>
-  <p class="product__ingr" id="ing-tigernut-mylk-n-cocoa">Tigernuts, dates, purified water, cocoa</p>
+  <p class="product__ingr" id="ing-tigernut-mylk-n-cocoa">Tigernut, dates, purified water, cocoa</p>
   <div class="product__control">
     <button type="button" class="btn btn--primary btn--add" data-action="order" aria-describedby="ing-tigernut-mylk-n-cocoa">Add<span class="vh"> Tigernut Mylk N Cocoa</span></button>
     <div class="stepper" role="group" aria-label="Tigernut Mylk N Cocoa quantity" hidden>
@@ -1413,7 +1360,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Tigernut Mylk N Moringa" data-size="500 ml" data-thumb="img/prod-tn-green-288.webp">
-  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Green tigernut mylk, close up" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-tn-green-288.webp" srcset="img/prod-tn-green-144.webp 144w, img/prod-tn-green-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A cup of green FAB tigernut mylk" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Tigernut Mylk N Moringa</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1431,11 +1378,11 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </div></div>
 </section>
 <section class="category" id="parfaits" aria-labelledby="parfaits-title">
-<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-parfaits-desk-900.webp 900w, img/group-parfaits-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-parfaits-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="540"><img src="img/group-parfaits-phone-1080.jpg" width="1080" height="540" alt="A FAB parfait topped with banana, apple and grape, under the FAB Juice Bar logo" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="parfaits-title">Parfaits</h2><p class="category__sub">4 parfaits, layered in a cup.</p></div></header>
+<header class="category__head"><picture class="category__photo tile"><source media="(min-width: 720px)" type="image/webp" srcset="img/group-parfaits-desk-900.webp 900w, img/group-parfaits-desk-1700.webp 1700w" sizes="(min-width: 1080px) 846px, calc(100vw - 72px)" width="900" height="300"><source type="image/webp" srcset="img/group-parfaits-phone-1080.webp 1080w" sizes="calc(100vw - 36px)" width="1080" height="432"><img src="img/group-parfaits-phone-1080.jpg" width="1080" height="432" alt="Two FAB parfaits in clear cups, one topped with strawberries, one with nuts and granola" loading="lazy" decoding="async"></picture><div class="category__text"><h2 class="category__title" id="parfaits-title">Parfaits</h2><p class="category__sub">4 parfaits, layered in a cup.</p></div></header>
 <div class="group">
 <div class="grid">
 <article class="product product--photo" data-product data-name="Granola Parfait" data-size="500 ml" data-thumb="img/prod-granola-parfait-288.webp">
-  <div class="tile product__media"><img src="img/prod-granola-parfait-288.webp" srcset="img/prod-granola-parfait-144.webp 144w, img/prod-granola-parfait-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Granola over yogurt, seen from above" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-granola-parfait-288.webp" srcset="img/prod-granola-parfait-144.webp 144w, img/prod-granola-parfait-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A bowl of granola parfait seen from above" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Granola Parfait</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1451,7 +1398,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Mixed Berry Parfait" data-size="500 ml" data-thumb="img/prod-mixed-berry-parfait-288.webp">
-  <div class="tile product__media"><img src="img/prod-mixed-berry-parfait-288.webp" srcset="img/prod-mixed-berry-parfait-144.webp 144w, img/prod-mixed-berry-parfait-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Strawberries, grapes and granola on top of a FAB parfait" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-mixed-berry-parfait-288.webp" srcset="img/prod-mixed-berry-parfait-144.webp 144w, img/prod-mixed-berry-parfait-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A FAB parfait cup topped with strawberries" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Mixed Berry Parfait</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1467,7 +1414,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   </div>
 </article>
 <article class="product product--photo" data-product data-name="Nutty Granola Parfait" data-size="500 ml" data-thumb="img/prod-nutty-granola-parfait-288.webp">
-  <div class="tile product__media"><img src="img/prod-nutty-granola-parfait-288.webp" srcset="img/prod-nutty-granola-parfait-144.webp 144w, img/prod-nutty-granola-parfait-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="Nuts and raisins on yogurt in a FAB parfait cup" loading="lazy" decoding="async"></div>
+  <div class="tile product__media"><img src="img/prod-nutty-granola-parfait-288.webp" srcset="img/prod-nutty-granola-parfait-144.webp 144w, img/prod-nutty-granola-parfait-288.webp 288w" sizes="(min-width: 720px) 90px, 72px" width="288" height="288" alt="A FAB parfait cup topped with nuts and granola" loading="lazy" decoding="async"></div>
   <div class="product__body">
     <h4 class="product__name">Nutty Granola Parfait</h4>
     <p class="product__meta"><span class="product__size">500 ml</span><span class="price">Price to confirm</span></p>
@@ -1608,7 +1555,7 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     <div class="container about__inner">
       <picture class="about__media tile">
         <source type="image/webp" srcset="img/about-all-540.webp 540w, img/about-all-1080.webp 1080w" sizes="(min-width: 1080px) 533px, (min-width: 720px) 40vw, calc(100vw - 36px)" width="540" height="675">
-        <img src="img/about-all-540.jpg" srcset="img/about-all-540.jpg 540w, img/about-all-1080.jpg 1080w" sizes="(min-width: 1080px) 533px, (min-width: 720px) 40vw, calc(100vw - 36px)" width="540" height="675" alt="A creamy smoothie in a clear FAB cup on burlap, with a wooden spoon" loading="lazy" decoding="async">
+        <img src="img/about-all-540.jpg" srcset="img/about-all-540.jpg 540w, img/about-all-1080.jpg 1080w" sizes="(min-width: 1080px) 533px, (min-width: 720px) 40vw, calc(100vw - 36px)" width="540" height="675" alt="A clear cup of yogurt topped with granola, banana and strawberries, on a green table" data-keep-all="0.19,0.18,0.75,0.79,whole cup topping to base" loading="lazy" decoding="async">
       </picture>
       <div class="about__copy">
         <h2 class="section-title" id="about-title">Here at fab, we treat you as family.</h2>
@@ -1653,11 +1600,9 @@ html.has-bar body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 <p class="vh" id="announce" aria-live="polite"></p>
 
 <script>
-const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits only with country code. Empty = in-page "ready" route.
-
+const ORDER_LINE = "";
 (function () {
   'use strict';
-
   var KEY = 'fabjuice-uk-order-v1';
   var MAX = 20;
   var doc = document;
@@ -1666,7 +1611,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   var desk = window.matchMedia('(min-width: 1080px)');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   var basket = $('#basket');
   var basketBtn = $('#basket-btn');
   var badge = $('#basket-badge');
@@ -1675,13 +1619,10 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   var announcer = $('#announce');
   var form = $('#details-form');
   var linesEl = $('#lines');
-
-  /* ---------- products and the order store ---------- */
   var products = new Map();
   $$('[data-product]').forEach(function (el) {
     products.set(el.getAttribute('data-name'), { el: el, size: el.getAttribute('data-size'), thumb: el.getAttribute('data-thumb') });
   });
-
   var store = new Map();
   var persist = true;
   try {
@@ -1691,7 +1632,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
       if (products.has(n) && q > 0) store.set(n, q);
     });
   } catch (err) { persist = false; }
-
   function save() {
     if (!persist) return;
     try {
@@ -1703,11 +1643,9 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   function count() { var t = 0; store.forEach(function (q) { t += q; }); return t; }
   function items(n) { return n + (n === 1 ? ' item' : ' items'); }
   function say(msg) { announcer.textContent = ''; window.setTimeout(function () { announcer.textContent = msg; }, 30); }
-
   var step = 'review';
   var sheetOpen = false;
   var lastFocus = null;
-
   function setQty(name, q, opts) {
     opts = opts || {};
     var before = store.get(name) || 0;
@@ -1723,7 +1661,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
       badge.classList.remove('is-bump'); void badge.offsetWidth; badge.classList.add('is-bump');
     }
   }
-
   function syncCard(name) {
     var p = products.get(name);
     if (!p) return;
@@ -1736,8 +1673,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     $('[data-step="dec"]', st).setAttribute('aria-label', q === 1 ? 'Remove ' + name : 'One less ' + name);
     $('[data-step="inc"]', st).disabled = q >= MAX;
   }
-
-  /* ---------- basket render ---------- */
   function stepperHTML(name, q, sm) {
     var dec = q === 1 ? 'Remove ' + name : 'One less ' + name;
     return '<div class="stepper' + (sm ? ' stepper--sm' : '') + '" role="group" aria-label="' + esc(name) + ' quantity">' +
@@ -1746,27 +1681,23 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
       '<button type="button" class="stepper__key" data-step="inc" data-role="inc" aria-label="One more ' + esc(name) + '"' + (q >= MAX ? ' disabled' : '') + '><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></div>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
   function render() {
     var n = count();
     badge.hidden = n === 0;
     badge.textContent = n;
     basketBtn.setAttribute('aria-label', 'Your order, ' + (n ? items(n) : 'no items'));
     $('#basket-count').textContent = n ? items(n) : '';
-    $('#basket-count').hidden = n === 0; // the empty basket says it once (critic r1 item 10)
+    $('#basket-count').hidden = n === 0;
     $('#orderbar-count').textContent = items(n);
     var showBar = n > 0 && !sheetOpen;
     orderbar.hidden = !showBar;
     root.classList.toggle('has-bar', n > 0);
-
-    // keep focus on the same control across a re-render
     var af = doc.activeElement;
     var keep = null;
     if (af && linesEl.contains(af)) {
       var li = af.closest('.line');
       keep = { name: li.getAttribute('data-name'), role: af.getAttribute('data-role'), index: $$('.line', linesEl).indexOf(li) };
     }
-
     var html = '';
     store.forEach(function (q, name) {
       var p = products.get(name);
@@ -1777,7 +1708,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
         '<button type="button" class="line__remove" data-role="remove" data-remove>Remove<span class="vh"> ' + esc(name) + '</span></button></li>';
     });
     linesEl.innerHTML = html;
-
     if (keep) {
       var target = null;
       var same = $$('.line', linesEl).filter(function (l) { return l.getAttribute('data-name') === keep.name; })[0];
@@ -1789,12 +1719,10 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
       }
       (target || $('#basket-title')).focus();
     }
-
     if (n === 0 && (step === 'review' || step === 'details')) step = 'empty';
     if (n > 0 && step === 'empty') step = 'review';
     showStep();
   }
-
   function showStep(focusIt) {
     $$('[data-panel]', basket).forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== step; });
     if (focusIt) {
@@ -1805,8 +1733,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     $('.basket__body', basket).scrollTop = 0;
   }
   function go(next) { step = next; showStep(true); }
-
-  /* ---------- sheet (phone) and panel (1080) ---------- */
   function setMode() {
     if (desk.matches) {
       if (sheetOpen) closeSheet(true);
@@ -1830,7 +1756,7 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     root.classList.add('is-locked');
     orderbar.hidden = true;
     basketBtn.setAttribute('aria-expanded', 'true');
-    window.setTimeout(function () { (step === 'details' ? $('#f-name') : $('#basket-title')).focus(); }, still.matches ? 0 : 60);
+    window.setTimeout(function () { (step === 'details' ? $('#f-name') : $('#basket-title')).focus({ preventScroll: true }); }, still.matches ? 0 : 60);
   }
   function closeSheet(silent) {
     if (!sheetOpen) return;
@@ -1843,10 +1769,9 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     root.classList.remove('is-locked');
     basketBtn.setAttribute('aria-expanded', 'false');
     orderbar.hidden = count() === 0;
-    if (!silent && lastFocus && doc.contains(lastFocus) && !lastFocus.closest('#basket')) lastFocus.focus();
-    else if (!silent && !orderbar.hidden) $('#orderbar-open').focus();
+    if (!silent && lastFocus && doc.contains(lastFocus) && !lastFocus.closest('#basket')) lastFocus.focus({ preventScroll: true });
+    else if (!silent && !orderbar.hidden) $('#orderbar-open').focus({ preventScroll: true });
   }
-
   basket.addEventListener('keydown', function (e) {
     if (!sheetOpen) return;
     if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
@@ -1863,8 +1788,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   $('#basket-close').addEventListener('click', function () { closeSheet(); });
   $('#orderbar-open').addEventListener('click', openSheet);
   basketBtn.addEventListener('click', openSheet);
-
-  // swipe the sheet down by its head
   (function () {
     var head = $('#basket-head'), y0 = null, dy = 0;
     head.addEventListener('pointerdown', function (e) {
@@ -1887,8 +1810,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     head.addEventListener('pointerup', end);
     head.addEventListener('pointercancel', end);
   })();
-
-  /* ---------- clicks ---------- */
   doc.addEventListener('click', function (e) {
     var t = e.target;
     var add = t.closest('[data-action="order"]');
@@ -1930,18 +1851,14 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
       more.textContent = open ? 'Less' : 'More';
     }
   });
-
-  /* ---------- ingredients: "More" only when the list is clamped ---------- */
   function measure() {
     $$('.product__ingr').forEach(function (p) {
       var btn = p.parentElement.querySelector('.more');
-      if (!btn) return; // r3: ingredients are never clamped (critic r2 item 6), so there is no More button
+      if (!btn) return;
       if (p.classList.contains('is-open')) { btn.hidden = false; return; }
       btn.hidden = !(p.scrollHeight > p.clientHeight + 2);
     });
   }
-
-  /* ---------- chips: jump, follow the scroll, arrow keys ---------- */
   var chips = $$('.chip');
   var track = $('#chips');
   var chipBar = $('.chips');
@@ -1953,11 +1870,11 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     current = i;
     chips.forEach(function (c, j) { if (j === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
     var c = chips[i];
-    var left = c.offsetLeft - track.offsetLeft - 45; // r7 D6 (critic r6): clear of the 36 px left fade, plus 9
+    var left = c.offsetLeft - track.offsetLeft - 45;
     if (track.scrollWidth > track.clientWidth) track.scrollTo({ left: Math.max(0, left), behavior: still.matches ? 'auto' : 'smooth' });
   }
   function onScroll() {
-    var y = offset() + 36;
+    var y = offset() + Math.max(36, 0.4 * (window.innerHeight - offset()));
     var i = 0;
     sections.forEach(function (s, j) { if (s.getBoundingClientRect().top - y <= 0) i = j; });
     setActive(i);
@@ -1985,11 +1902,9 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   });
   function chipEdge() {
     chipBar.classList.toggle('at-end', track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
-    chipBar.classList.toggle('past-start', track.scrollLeft > 2); // r5 R10
+    chipBar.classList.toggle('past-start', track.scrollLeft > 2);
   }
   track.addEventListener('scroll', chipEdge, { passive: true });
-
-  /* ---------- form: validate on blur and on submit ---------- */
   var ALERT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
   var submitted = false;
   function method() { var r = $('input[name="method"]:checked', form); return r ? r.value : ''; }
@@ -1998,7 +1913,7 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     phone: function () {
       var v = $('#f-phone').value.trim();
       if (!v) return 'Enter your phone number.';
-      if (!/^\+?[0-9 ]+$/.test(v)) return 'Use digits only. A plus sign at the start and spaces are fine.';
+      if (!/^\(?\+?[0-9 ().-]+$/.test(v)) return 'Use digits. A plus sign at the start, spaces, brackets and hyphens are fine.';
       var d = v.replace(/\D/g, '').length;
       return d >= 7 && d <= 15 ? '' : 'Enter 7 to 15 digits. You entered ' + d + '.';
     },
@@ -2018,7 +1933,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   }
   ['name', 'phone', 'address'].forEach(function (f) {
     var el = $('[data-field="' + f + '"] input, [data-field="' + f + '"] textarea', form);
-    el.addEventListener('blur', function () { if (submitted || el.value.trim()) check(f); });
     el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) check(f); });
   });
   $$('input[name="method"]', form).forEach(function (r) {
@@ -2032,13 +1946,11 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
   });
   var notes = $('#f-notes');
   notes.addEventListener('input', function () { $('#f-notes-count').textContent = notes.value.length + ' of 240'; });
-  // r3 (critic r2 item 1, P0): nothing promises sending while ORDER_LINE is empty
   $('#submit-order').textContent = ORDER_LINE ? 'Send order' : 'Write out my order';
   $('#line-note').hidden = !!ORDER_LINE;
   $('#send-hint').textContent = ORDER_LINE
     ? 'Send order opens WhatsApp with your order written out. Press send there to finish.'
-    : 'Your order is written out as one message you can copy.'; // r4 D4: the caveat is the pill beside the button only
-
+    : 'Your order is written out as one message you can copy.';
   function compose() {
     var out = ['FAB Juice Bar UK order', 'Name: ' + $('#f-name').value.trim(), 'Phone: ' + $('#f-phone').value.trim(), 'Method: ' + method()];
     if (method() === 'Delivery') out.push('Address: ' + $('#f-address').value.trim().replace(/\s*\n\s*/g, ', '));
@@ -2050,7 +1962,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     out.push('Prices to confirm.');
     return out.join('\n');
   }
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     submitted = true;
@@ -2059,6 +1970,7 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     if (bad.length) {
       var w = $('[data-field="' + bad[0] + '"]', form);
       ($('input:not([type="radio"]), textarea', w) || $('input', w)).focus();
+      w.scrollIntoView({ block: 'nearest' });
       say('Check the highlighted fields. ' + bad.length + (bad.length === 1 ? ' needs' : ' need') + ' attention.');
       return;
     }
@@ -2075,12 +1987,11 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
       ta.style.height = (ta.scrollHeight + 2) + 'px';
     }
   });
-
   $('#copy-order').addEventListener('click', function () {
     var ta = $('#order-text');
     var btn = this;
     function ok() {
-      $('#copy-status').textContent = 'Copied to your clipboard.'; // r4 D4 (critic r3): no caveat after the submit
+      $('#copy-status').textContent = 'Copied to your clipboard. Keep this message: our order line will show here.';
       btn.textContent = 'Copied';
       window.setTimeout(function () { btn.textContent = 'Copy order'; }, 2400);
     }
@@ -2094,7 +2005,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(ok, fallback);
     else fallback();
   });
-
   $('#new-order').addEventListener('click', function () {
     store.clear(); save();
     products.forEach(function (_, n) { syncCard(n); });
@@ -2107,8 +2017,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     render();
     showStep(true);
   });
-
-  /* ---------- images: a failed photo shows the logo mark on the tile, never a black box ---------- */
   $$('.tile img').forEach(function (img) {
     function fall() {
       if (img.getAttribute('data-fallen')) return;
@@ -2120,8 +2028,6 @@ const ORDER_LINE = ""; // The one-line swap (06 D7): her WhatsApp number, digits
     img.addEventListener('error', fall);
     if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') fall();
   });
-
-  /* ---------- start ---------- */
   products.forEach(function (_, n) { syncCard(n); });
   setMode();
   if (desk.addEventListener) desk.addEventListener('change', setMode); else desk.addListener(setMode);
